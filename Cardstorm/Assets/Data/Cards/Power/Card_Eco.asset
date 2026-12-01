@@ -21,7 +21,7 @@ MonoBehaviour:
   cost: 3
   targeting: 3
   targetRange: 1
-  maxCopiesPerRun: 0
+  maxCopiesPerRun: 1
   basePrice: 85
   priceMultiplierPerCopy: 1
   effects:
