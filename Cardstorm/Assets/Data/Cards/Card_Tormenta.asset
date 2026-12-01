@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Tormenta
   description: "Ocho proyectiles en todas direcciones que infligen 10 de da\xF1o
     cada uno."
-  icon: {fileID: 21300000, guid: d3eec19d560acc4aecd223d8dc0aa0a3, type: 3}
+  icon: {fileID: 21300000, guid: 045d7ceb6dc02f8ce9d5848cee7e1db3, type: 3}
   type: 0
   rarity: 3
   cost: 3

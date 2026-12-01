@@ -15,9 +15,9 @@ MonoBehaviour:
   id: celeridad
   displayName: Celeridad
   description: "Al jugarla, la siguiente carta de su ranura est\xE1 lista al instante."
-  icon: {fileID: 21300000, guid: 50f7c7b45aecacb3f4b1af4b0308a128, type: 3}
-  color: {r: 0.99607843, g: 0.68235296, b: 0.20392157, a: 1}
-  required: 17
+  icon: {fileID: 21300000, guid: cefdfc1c0e635f1cac681013e0f25c1a, type: 3}
+  color: {r: 0.25882354, g: 0.36078432, b: 0.8392157, a: 1}
+  required: 16
   modifiers:
     damageMultiplier: 1
     costMultiplier: 1

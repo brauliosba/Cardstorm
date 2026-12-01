@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Nube
   description: "Nube sobre el grupo de enemigos m\xE1s denso: 4 de da\xF1o por segundo
     en un radio de 2 u durante 5 s."
-  icon: {fileID: 21300000, guid: d3eec19d560acc4aecd223d8dc0aa0a3, type: 3}
+  icon: {fileID: 21300000, guid: b6b3f9ffa002b144cf8cf7292da99132, type: 3}
   type: 0
   rarity: 2
   cost: 2

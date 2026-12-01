@@ -15,7 +15,7 @@ MonoBehaviour:
   id: eco
   displayName: Eco
   description: Cada 5 cartas jugadas, la siguiente se lanza dos veces.
-  icon: {fileID: 21300000, guid: ff771ce775659304f84fbecef4bb4a44, type: 3}
+  icon: {fileID: 21300000, guid: c67dfc0b60f734b86d6f0b25a4e5ab66, type: 3}
   type: 4
   rarity: 3
   cost: 3
