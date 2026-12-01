@@ -25,6 +25,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3160989dc9a40b849b81760b99fc34ce, type: 2}
   - {fileID: 11400000, guid: 149f3722634333f4cb040e912c870f0a, type: 2}
   - {fileID: 11400000, guid: 5ef0c0bc43852e84482754b16322df51, type: 2}
+  - {fileID: 11400000, guid: f7e6d5a2a832f7d4f8b574139c6b60de, type: 2}
+  - {fileID: 11400000, guid: 962cf6a1a5a77f74898a3e3d0255878c, type: 2}
   powerCards:
   - {fileID: 11400000, guid: 18010f4fb0c67064d9ea68061edf7d32, type: 2}
   - {fileID: 11400000, guid: 6f6e38f73bcbd2f48affc33ab0402e2a, type: 2}
@@ -35,3 +37,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ec5761b4ecd2bb446b9422a46649e4c3, type: 2}
   - {fileID: 11400000, guid: 8a84e13e26bce0c4fa9f4f35d6e0bc5f, type: 2}
   - {fileID: 11400000, guid: 70f6430df02a02b45a5902362a88d58b, type: 2}
+  - {fileID: 11400000, guid: 42d842a65f8c3c840926015e22e770ec, type: 2}

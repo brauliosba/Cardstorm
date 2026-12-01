@@ -24,6 +24,8 @@ namespace Cardstorm.Cards
         [SerializeField] FlashManager flashes;
         [Tooltip("Torretas. Si se deja vacío, se busca en la escena.")]
         [SerializeField] TurretManager turrets;
+        [Tooltip("Zonas que se quedan en el suelo. Si se deja vacío, se busca en la escena.")]
+        [SerializeField] ZoneManager zones;
         [Tooltip("Partículas de las cartas. Si se deja vacío, se busca en la escena.")]
         [SerializeField] VfxManager vfx;
         [Tooltip("Partículas en el jugador al jugar cualquier carta de poder.")]
@@ -34,6 +36,9 @@ namespace Cardstorm.Cards
 
         [Tooltip("Radio del destello en el jugador cuando una gema repite la carta.")]
         [Min(0f)] [SerializeField] float repeatFlashRadius = 0.8f;
+
+        [Tooltip("Color del destello cuando Eco repite la carta.")]
+        [SerializeField] Color echoColor = new(0.753f, 0.796f, 0.863f, 1f);
 
         [Tooltip("Da la semilla del azar de las gemas. Si se deja vacío, se busca en la escena.")]
         [SerializeField] RunManager run;
@@ -52,6 +57,7 @@ namespace Cardstorm.Cards
         public StrikeManager Strikes => strikes;
         public FlashManager Flashes => flashes;
         public TurretManager Turrets => turrets;
+        public ZoneManager Zones => zones;
         public VfxManager Vfx => vfx;
 
         // null si el jugador no tiene PlayerStatsBinder.
@@ -59,6 +65,9 @@ namespace Cardstorm.Cards
 
         // Multiplicador de daño de todas las cartas (Furia).
         public float DamageMultiplier { get; set; } = 1f;
+
+        // Lo activa la carta Eco.
+        public EchoCounter Echo { get; } = new();
 
         void Awake()
         {
@@ -72,6 +81,7 @@ namespace Cardstorm.Cards
             if (strikes == null) strikes = FindFirstObjectByType<StrikeManager>();
             if (flashes == null) flashes = FindFirstObjectByType<FlashManager>();
             if (turrets == null) turrets = FindFirstObjectByType<TurretManager>();
+            if (zones == null) zones = FindFirstObjectByType<ZoneManager>();
             if (vfx == null) vfx = FindFirstObjectByType<VfxManager>();
             if (run == null) run = FindFirstObjectByType<RunManager>();
         }
@@ -108,6 +118,14 @@ namespace Cardstorm.Cards
             {
                 CastOnce(card.Definition, targeting, modifiers, card.Gem);
                 if (flashes != null && card.Gem != null) flashes.Area(rb.position, repeatFlashRadius, card.Gem.color);
+                RunEvents.RaiseCardRepeated(run != null ? run.Now : Time.timeSinceLevelLoad, card.Definition.id, card.Gem != null ? card.Gem.id : null);
+            }
+
+            // Eco: las de poder no cuentan.
+            if (card.Definition.type != CardType.Power && Echo.Register())
+            {
+                CastOnce(card.Definition, targeting, modifiers, card.Gem);
+                if (flashes != null) flashes.Area(rb.position, repeatFlashRadius, echoColor);
                 RunEvents.RaiseCardRepeated(run != null ? run.Now : Time.timeSinceLevelLoad, card.Definition.id, card.Gem != null ? card.Gem.id : null);
             }
         }

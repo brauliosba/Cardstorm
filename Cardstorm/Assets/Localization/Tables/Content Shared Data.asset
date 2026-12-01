@@ -79,6 +79,14 @@ MonoBehaviour:
     m_Key: card.meteoro.description
     m_Metadata:
       m_Items: []
+  - m_Id: 5431707690733568
+    m_Key: card.nube.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5431707703316480
+    m_Key: card.nube.description
+    m_Metadata:
+      m_Items: []
   - m_Id: 2783800332303
     m_Key: card.onda.name
     m_Metadata:
@@ -101,6 +109,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2783800332308
     m_Key: card.tajo.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5429311988174848
+    m_Key: card.tormenta.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5429312034312192
+    m_Key: card.tormenta.description
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332309

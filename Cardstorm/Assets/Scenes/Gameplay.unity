@@ -191,6 +191,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1215376949}
     - target: {fileID: 2664324199609604321, guid: 90c100c509dddab43a10c506745eca4d, type: 3}
+      propertyPath: zones
+      value: 
+      objectReference: {fileID: 522724531}
+    - target: {fileID: 2664324199609604321, guid: 90c100c509dddab43a10c506745eca4d, type: 3}
       propertyPath: enemies
       value: 
       objectReference: {fileID: 350652524}
@@ -682,7 +686,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 10.21875
+  orthographic size: 8.4375
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1354,11 +1358,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3230793499449088039, guid: 33ee54ee28fa25e4ebce8289c01b78ee, type: 3}
       propertyPath: m_fontSize
-      value: 20
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 3388124469487314483, guid: 33ee54ee28fa25e4ebce8289c01b78ee, type: 3}
       propertyPath: m_fontSize
-      value: 20
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 3410597392125250777, guid: 33ee54ee28fa25e4ebce8289c01b78ee, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2048,6 +2052,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7201284127405044473, guid: 90c100c509dddab43a10c506745eca4d, type: 3}
   m_PrefabInstance: {fileID: 127580125}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &522724530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 522724532}
+  - component: {fileID: 522724531}
+  m_Layer: 0
+  m_Name: Zones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &522724531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 522724530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41490aea5434ca04f96875df355a4e90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Cardstorm.Runtime::Cardstorm.Combat.ZoneManager
+  clock: {fileID: 829606318}
+  flashes: {fileID: 1795648340}
+  vfx: {fileID: 1215376949}
+  player: {fileID: 478590293}
+--- !u!4 &522724532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 522724530}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &533507708
 GameObject:
   m_ObjectHideFlags: 0
@@ -3532,6 +3584,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5116441621298177192, guid: 21fb2759f753c6149a7fc2caa444673f, type: 3}
+      propertyPath: m_fontSize
+      value: 28.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5116441621298177192, guid: 21fb2759f753c6149a7fc2caa444673f, type: 3}
       propertyPath: m_overflowMode
       value: 3
       objectReference: {fileID: 0}
@@ -3794,8 +3850,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Cardstorm.Runtime::Cardstorm.Combat.StrikeManager
   clock: {fileID: 829606318}
   flashes: {fileID: 1795648340}
-  vfx: {fileID: 0}
-  cameraShake: {fileID: 0}
+  vfx: {fileID: 1215376949}
+  cameraShake: {fileID: 1894500779}
 --- !u!4 &810661531
 Transform:
   m_ObjectHideFlags: 0
@@ -163825,6 +163881,7 @@ SceneRoots:
   - {fileID: 355111580}
   - {fileID: 1795648341}
   - {fileID: 810661531}
+  - {fileID: 522724532}
   - {fileID: 839082254}
   - {fileID: 1833366531}
   - {fileID: 1626020809}

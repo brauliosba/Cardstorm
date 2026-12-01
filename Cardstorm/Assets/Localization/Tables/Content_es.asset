@@ -271,6 +271,28 @@ MonoBehaviour:
     m_Localized: Ojo de la tormenta
     m_Metadata:
       m_Items: []
+  - m_Id: 5429311988174848
+    m_Localized: Tormenta de cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5429312034312192
+    m_Localized: "Ocho proyectiles en todas direcciones que infligen 10 de da\xF1o
+      cada uno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5431707690733568
+    m_Localized: "Nube t\xF3xica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5431707703316480
+    m_Localized: "Nube sobre el grupo de enemigos m\xE1s denso: 4 de da\xF1o por
+      segundo en un radio de 2 u durante 5 s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2783800332316
+    m_Localized: Cada 5 cartas jugadas, la siguiente se lanza dos veces.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

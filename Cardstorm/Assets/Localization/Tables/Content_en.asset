@@ -267,6 +267,27 @@ MonoBehaviour:
     m_Localized: Eye of the Storm
     m_Metadata:
       m_Items: []
+  - m_Id: 5429311988174848
+    m_Localized: Card storm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5429312034312192
+    m_Localized: Eight projectiles in every direction, dealing 10 damage each.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5431707690733568
+    m_Localized: Toxic cloud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5431707703316480
+    m_Localized: 'Cloud over the densest group of enemies: 4 damage per second in
+      a 2 u radius for 5 s.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2783800332316
+    m_Localized: Every 5 cards played, the next one is cast twice.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

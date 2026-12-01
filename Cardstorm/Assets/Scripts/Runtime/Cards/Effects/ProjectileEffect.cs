@@ -23,7 +23,7 @@ namespace Cardstorm.Cards.Effects
 
         [Min(1)] public int count = 1;
 
-        [Tooltip("Ángulo total del abanico cuando hay más de un proyectil.")]
+        [Tooltip("Ángulo total del abanico cuando hay más de un proyectil. 360 = en todas direcciones.")]
         [Range(0f, 360f)] public float spreadDegrees;
 
         [Tooltip("Opcional. Sin él, el proyectil es el círculo del color del tipo.")]
@@ -43,7 +43,7 @@ namespace Cardstorm.Cards.Effects
 
             for (int i = 0; i < count; i++)
             {
-                float angle = count > 1 ? -spreadDegrees * 0.5f + spreadDegrees * i / (count - 1) : 0f;
+                float angle = ProjectileFan.Angle(i, count, spreadDegrees);
                 Vector2 dir = Quaternion.Euler(0f, 0f, angle) * context.Aim;
                 projectiles.Launch(context.Origin, dir, speed, maxDistance, radius, finalDamage, finalPierce, color, context.Source,
                     pierce + 1, m.extraPierceDamage, vfx);
