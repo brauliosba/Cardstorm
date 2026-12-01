@@ -293,6 +293,22 @@ MonoBehaviour:
     m_Localized: Cada 5 cartas jugadas, la siguiente se lanza dos veces.
     m_Metadata:
       m_Items: []
+  - m_Id: 5436647704236032
+    m_Localized: "Vamp\xEDrica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5436647708430336
+    m_Localized: "Cura 2 de vida por cada enemigo da\xF1ado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5438897038168064
+    m_Localized: Celeridad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5438897042362368
+    m_Localized: "Al jugarla, la siguiente carta de su ranura est\xE1 lista al instante."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

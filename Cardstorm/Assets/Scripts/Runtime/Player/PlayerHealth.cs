@@ -88,6 +88,15 @@ namespace Cardstorm.Player
             Current = maxHealth;
         }
 
+        void OnEnable() => DamageEvents.EnemyDamaged += OnEnemyDamaged;
+        void OnDisable() => DamageEvents.EnemyDamaged -= OnEnemyDamaged;
+
+        // Gema Vampírica: cada enemigo dañado cura.
+        void OnEnemyDamaged(DamageSource source, float dealt, float overkill, bool killed)
+        {
+            if (dealt > 0f && source.HealPerHit > 0f) Heal(source.HealPerHit);
+        }
+
         void FixedUpdate()
         {
             if (IsDead || IsInvulnerable || IsShieldGuarded) return;

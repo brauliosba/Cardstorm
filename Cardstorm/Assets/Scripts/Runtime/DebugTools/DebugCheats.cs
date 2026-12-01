@@ -35,6 +35,8 @@ namespace Cardstorm.DebugTools
         [Header("Mayús+F7 · Cartas de prueba")]
         [Tooltip("Se añade una copia de cada una al mazo de robo.")]
         [SerializeField] CardDefinition[] debugCards;
+        [Tooltip("Opcional. Se engarza en las cartas que la admitan.")]
+        [SerializeField] GemDefinition debugGem;
 
         [Header("Mayús+F8 · Oro")]
         [SerializeField, Min(1)] int debugGold = 50;
@@ -267,7 +269,9 @@ namespace Cardstorm.DebugTools
             foreach (var card in debugCards)
             {
                 if (card == null) continue;
-                cards.Cycle.Add(new CardInstance(card));
+                var instance = new CardInstance(card);
+                if (instance.Accepts(debugGem)) instance.SetGem(debugGem);
+                cards.Cycle.Add(instance);
                 added++;
             }
             Debug.Log($"[DebugCheats] {added} cartas añadidas al mazo · mazo {cards.Cycle.DrawCount}");

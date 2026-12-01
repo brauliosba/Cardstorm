@@ -117,7 +117,13 @@ namespace Cardstorm.Cards
             states[slot] = SlotState.Waiting;
             (card.ExhaustOnPlay ? exhausted : discardPile).Add(card);
             CardPlayed?.Invoke(slot, card);
-            TryReserve(slot);
+            // Durante el rebarajado se queda en espera y roba con el tiempo normal.
+            if (TryReserve(slot) && card.InstantDraw)
+            {
+                states[slot] = SlotState.Ready;
+                drawTimers[slot] = 0f;
+                CardReady?.Invoke(slot, hand[slot]);
+            }
             return PlayResult.Played;
         }
 

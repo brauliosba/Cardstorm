@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 787bc6e25b4ae5445a77a3e89202b22f, type: 3}
+  m_Name: Gem_Celeridad
+  m_EditorClassIdentifier: Cardstorm.Runtime::Cardstorm.Cards.GemDefinition
+  id: celeridad
+  displayName: Celeridad
+  description: "Al jugarla, la siguiente carta de su ranura est\xE1 lista al instante."
+  icon: {fileID: 21300000, guid: 50f7c7b45aecacb3f4b1af4b0308a128, type: 3}
+  color: {r: 0.99607843, g: 0.68235296, b: 0.20392157, a: 1}
+  required: 17
+  modifiers:
+    damageMultiplier: 1
+    costMultiplier: 1
+    areaMultiplier: 1
+    extraPierce: 0
+    extraPierceDamage: 0
+    repeatChance: 0
+    healPerHit: 0
+    instantDraw: 1
+    overrideTargeting: 0
+    targeting: 0

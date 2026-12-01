@@ -37,6 +37,12 @@ namespace Cardstorm.Cards
         [Tooltip("Probabilidad de lanzar la carta una segunda vez.")]
         [Range(0f, 1f)] public float repeatChance;
 
+        [Tooltip("Vida que recupera el jugador por cada enemigo dañado.")]
+        [Min(0f)] public float healPerHit;
+
+        [Tooltip("Al jugarla, la siguiente carta de su ranura está lista al momento.")]
+        public bool instantDraw;
+
         [Tooltip("Sustituye la prioridad de objetivo de la copia.")]
         public bool overrideTargeting;
         public TargetPriority targeting;

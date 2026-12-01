@@ -143,7 +143,7 @@ namespace Cardstorm.Cards
             }
 
             Vector2 targetPoint = target != null ? target.Body.position : origin + aim * card.targetRange;
-            var source = new DamageSource(card.id, gem != null ? gem.id : null);
+            var source = new DamageSource(card.id, gem != null ? gem.id : null, modifiers.healPerHit);
             var context = new CardContext(this, card, in modifiers, in source, origin, aim, target, targetPoint);
 
             var effects = card.effects;

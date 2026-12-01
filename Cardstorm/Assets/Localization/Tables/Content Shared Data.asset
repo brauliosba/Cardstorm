@@ -135,6 +135,14 @@ MonoBehaviour:
     m_Key: card.atraccion.description
     m_Metadata:
       m_Items: []
+  - m_Id: 5438897038168064
+    m_Key: gem.celeridad.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5438897042362368
+    m_Key: gem.celeridad.description
+    m_Metadata:
+      m_Items: []
   - m_Id: 2783800332313
     m_Key: card.codicia.name
     m_Metadata:
@@ -253,6 +261,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2783800332342
     m_Key: gem.resonancia.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5436647704236032
+    m_Key: gem.vampirica.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5436647708430336
+    m_Key: gem.vampirica.description
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332343

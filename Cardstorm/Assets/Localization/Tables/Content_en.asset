@@ -288,6 +288,22 @@ MonoBehaviour:
     m_Localized: Every 5 cards played, the next one is cast twice.
     m_Metadata:
       m_Items: []
+  - m_Id: 5436647704236032
+    m_Localized: Vampiric
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5436647708430336
+    m_Localized: Heals 2 health for each enemy hit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5438897038168064
+    m_Localized: Celerity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5438897042362368
+    m_Localized: When played, the next card in its slot is ready instantly.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

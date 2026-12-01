@@ -14,6 +14,7 @@ namespace Cardstorm.Cards
 
         public float Cost => GemRules.Cost(Definition.cost, Modifiers);
         public bool ExhaustOnPlay => Definition.ExhaustOnPlay;
+        public bool InstantDraw => Modifiers.instantDraw;
 
         public TargetPriority Targeting
         {

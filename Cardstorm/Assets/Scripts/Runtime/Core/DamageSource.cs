@@ -5,10 +5,11 @@ namespace Cardstorm.Core
     // Carta (y gema) que causa un daño. Viaja con los proyectiles, impactos y torretas hasta el enemigo.
     public readonly struct DamageSource : IEquatable<DamageSource>
     {
-        public DamageSource(string cardId, string gemId)
+        public DamageSource(string cardId, string gemId, float healPerHit = 0f)
         {
             CardId = cardId;
             GemId = gemId;
+            HealPerHit = healPerHit;
         }
 
         // null = sin origen.
@@ -16,6 +17,12 @@ namespace Cardstorm.Core
 
         // null = sin gema.
         public string GemId { get; }
+
+        // Vida que recupera el jugador por cada enemigo dañado (gema Vampírica). No cuenta para la igualdad.
+        public float HealPerHit { get; }
+
+        // Misma carta y gema con otra curación: las zonas y torretas la reparten entre sus golpes.
+        public DamageSource WithHeal(float healPerHit) => new(CardId, GemId, healPerHit);
 
         public static readonly DamageSource None = default;
 

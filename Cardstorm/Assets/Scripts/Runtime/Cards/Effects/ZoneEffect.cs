@@ -1,4 +1,5 @@
 using System;
+using Cardstorm.Combat;
 using UnityEngine;
 
 namespace Cardstorm.Cards.Effects
@@ -38,8 +39,10 @@ namespace Cardstorm.Cards.Effects
             Vector2 point = center == AreaCenter.Self ? context.Origin : context.TargetPoint;
             float finalRadius = radius * context.AreaMultiplier;
             float damagePerTick = damagePerSecond * tickInterval * context.DamageMultiplier;
+            // La curación de la gema se reparte entre los tics: la zona entera cura lo que un golpe.
+            var source = context.Source.WithHeal(context.Source.HealPerHit / ZoneTicks.Count(duration, tickInterval));
             zones.Place(point, finalRadius, duration, tickInterval, damagePerTick, CardPalette.For(context.Card.type),
-                context.Source, vfx, finalRadius / vfxRadius);
+                source, vfx, finalRadius / vfxRadius);
         }
     }
 }

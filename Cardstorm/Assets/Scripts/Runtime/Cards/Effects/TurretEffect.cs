@@ -37,10 +37,12 @@ namespace Cardstorm.Cards.Effects
             var caster = context.Caster;
             if (caster.Turrets == null) return;
 
+            // La curación de la gema se reparte entre los disparos.
+            var source = context.Source.WithHeal(context.Source.HealPerHit / ZoneTicks.Count(duration, fireInterval));
             var look = new TurretManager.TurretLook { Projectile = vfx, Appear = appearVfx, End = endVfx };
             // El daño se fija al ponerla: una Furia posterior no la cambia.
             caster.Turrets.Place(context.Origin, duration, fireInterval, damage * context.DamageMultiplier, range * context.AreaMultiplier,
-                projectileSpeed, projectileRadius, projectileDistance, CardPalette.For(context.Card.type), context.Source, look);
+                projectileSpeed, projectileRadius, projectileDistance, CardPalette.For(context.Card.type), source, look);
         }
     }
 }
