@@ -116,6 +116,7 @@ namespace Cardstorm.Spawning
             {
                 enemies.EnemyKilled += OnEnemyKilled;
                 enemies.EnemyDespawned += OnEnemyDespawned;
+                enemies.BossPhaseChanged += OnBossPhaseChanged;
             }
         }
 
@@ -126,6 +127,7 @@ namespace Cardstorm.Spawning
             {
                 enemies.EnemyKilled -= OnEnemyKilled;
                 enemies.EnemyDespawned -= OnEnemyDespawned;
+                enemies.BossPhaseChanged -= OnBossPhaseChanged;
             }
         }
 
@@ -149,6 +151,14 @@ namespace Cardstorm.Spawning
             aliveEntries.Add(entry);
             spawnTimes.Add(Now);
             RunEvents.RaiseBossSpawned(Now, definition.id);
+            if (definition.HasPhases && spawner != null) spawner.SpawnSupport(definition.PhaseAt(0).support);
+        }
+
+        void OnBossPhaseChanged(Enemy enemy, int phase)
+        {
+            var definition = enemy.Definition;
+            RunEvents.RaiseBossPhaseChanged(Now, definition.id, phase);
+            if (spawner != null) spawner.SpawnSupport(definition.PhaseAt(phase)?.support);
         }
 
         // El reloj de la partida se para en pausa, así que el límite también.

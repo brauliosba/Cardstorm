@@ -81,6 +81,17 @@ namespace Cardstorm.Combat
             zones.Clear();
         }
 
+        // Quita las zonas que dañan al jugador; las de las cartas siguen.
+        public void ClearHostile()
+        {
+            for (int i = zones.Count - 1; i >= 0; i--)
+            {
+                if (!zones[i].Hostile) continue;
+                if (flashes != null) flashes.Cancel(zones[i].TelegraphId);
+                zones.RemoveAt(i);
+            }
+        }
+
         void Update()
         {
             float dt = clock != null && clock.Paused ? 0f : Time.deltaTime;

@@ -196,7 +196,7 @@ MonoBehaviour:
     ratePerMinute:
     - 0
     - 0
-    - 14
+    - 0
     - 0
     reinforcement: 1.4
     pattern: 0

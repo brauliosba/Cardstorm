@@ -84,6 +84,12 @@ namespace Cardstorm.Enemies
         internal BossPatternLogic Patterns { get; private set; }
         internal float RingTurn { get; set; }
 
+        // Fases del jefe. Durante el cambio de fase se queda quieto y no recibe daño.
+        internal BossPhaseLogic Phases { get; private set; }
+        internal float PhaseTransitionTimer { get; set; }
+        public int Phase => Phases.Current;
+        public bool IsChangingPhase => PhaseTransitionTimer > 0f;
+
         internal float RetreatTimer { get; set; }
         internal float RetreatDuration { get; private set; }
         internal float RetreatSpeed { get; private set; }
@@ -100,6 +106,7 @@ namespace Cardstorm.Enemies
         {
             Charge = new ChargeLogic();
             Patterns = new BossPatternLogic();
+            Phases = new BossPhaseLogic();
             rb = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             view = spriteRenderer;
@@ -136,7 +143,9 @@ namespace Cardstorm.Enemies
             Charge.Reset();
             ChargeDirection = Vector2.zero;
             HideChargeTelegraph();
-            Patterns.Reset(definition.PatternSettings);
+            Phases.Reset(definition.isBoss ? definition.PhaseThresholds() : null);
+            PhaseTransitionTimer = 0f;
+            Patterns.Reset(definition.PatternSettingsFor(0));
             RingTurn = 0f;
             IsRetreating = false;
             RetreatTimer = 0f;
@@ -200,7 +209,7 @@ namespace Cardstorm.Enemies
 
         public void TakeDamage(float amount, in DamageSource source)
         {
-            if (!IsAlive || IsRetreating || amount <= 0f) return;
+            if (!IsAlive || IsRetreating || IsChangingPhase || amount <= 0f) return;
 
             float dealt = Mathf.Min(amount, Health);
             Health -= amount;
@@ -214,6 +223,8 @@ namespace Cardstorm.Enemies
                 Manager?.NotifyKilled(this);
                 return;
             }
+
+            if (Phases.Update(Health / MaxHealth, out int phase)) Manager?.NotifyPhaseChanged(this, phase);
 
             // Con menos destellos, el golpe solo aclara el color.
             float flash = GameSettings.Current.FlashScale;

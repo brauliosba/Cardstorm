@@ -189,6 +189,48 @@ namespace Cardstorm.Spawning
             }
         }
 
+        // Apoyo del jefe al entrar en una fase, con el refuerzo del tramo actual.
+        // Los de la misma formación salen juntos, como un pulso de oleada. El tipo tiene que estar en la curva.
+        public void SpawnSupport(BossSupport[] support)
+        {
+            if (support == null || support.Length == 0 || cam == null) return;
+
+            Rect view = CameraMath.ViewRect(cam.transform.position, cam.orthographicSize, cam.aspect);
+            Vector2 playerPos = enemies.Player.position;
+            float reinforcement = scheduler.CurrentReinforcement;
+
+            for (int i = 0; i < support.Length; i++)
+            {
+                var first = support[i];
+                if (first == null || FirstWithFormation(support, first.formation) != i) continue;
+                var formation = first.formation;
+
+                pulse.Clear();
+                for (int j = i; j < support.Length; j++)
+                {
+                    var entry = support[j];
+                    if (entry == null || entry.formation != formation || entry.definition == null || entry.count <= 0) continue;
+                    int type = Array.IndexOf(curve.enemyTypes, entry.definition);
+                    if (type < 0)
+                    {
+                        Debug.LogWarning($"[WaveSpawner] {entry.definition.name} no está en los tipos de la curva: no sale como apoyo.", entry.definition);
+                        continue;
+                    }
+                    pulse.Add(new SpawnRequest(type, entry.count, reinforcement, SpawnSource.Wave,
+                        default, formation, -1, -1, scheduler.Time));
+                }
+                if (pulse.Count > 0) SpawnWavePulse(view, playerPos);
+            }
+            pulse.Clear();
+        }
+
+        static int FirstWithFormation(BossSupport[] support, WaveFormation formation)
+        {
+            for (int i = 0; i < support.Length; i++)
+                if (support[i] != null && support[i].formation == formation) return i;
+            return -1;
+        }
+
         void SpawnAt(EnemyDefinition definition, float reinforcement, Vector2 playerPos)
         {
             picker.ResolveAll(points, definition.radius, playerPos);

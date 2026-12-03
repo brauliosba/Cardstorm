@@ -32,6 +32,10 @@ namespace Cardstorm.Audio
         [Tooltip("Opcional. Sin ella, el jefe final usa la pista de jefe.")]
         [SerializeField] AudioClip finalBossTrack;
         [SerializeField] string finalBossId = "ojo_tormenta";
+        [Tooltip("Opcional. Sustituye a la del jefe final desde la fase finalPhaseFrom.")]
+        [SerializeField] AudioClip finalPhaseTrack;
+        [Tooltip("Fase del jefe final, contando desde 0, en la que entra finalPhaseTrack.")]
+        [SerializeField, Min(1)] int finalPhaseFrom = 2;
 
         [SerializeField, Range(0f, 1f)] float volume = 1f;
         [Tooltip("Segundos del fundido cruzado, en tiempo real.")]
@@ -44,6 +48,7 @@ namespace Cardstorm.Audio
         int segmentIndex = -1;
         MusicLevel level = MusicLevel.Low;
         bool paused;
+        int finalBossPhase;
 
         void Awake()
         {
@@ -68,6 +73,7 @@ namespace Cardstorm.Audio
             RunEvents.BossSpawned += OnBossSpawned;
             RunEvents.BossKilled += OnBossGone;
             RunEvents.BossRetreated += OnBossGone;
+            RunEvents.BossPhaseChanged += OnBossPhaseChanged;
         }
 
         void OnDisable()
@@ -76,6 +82,7 @@ namespace Cardstorm.Audio
             RunEvents.BossSpawned -= OnBossSpawned;
             RunEvents.BossKilled -= OnBossGone;
             RunEvents.BossRetreated -= OnBossGone;
+            RunEvents.BossPhaseChanged -= OnBossPhaseChanged;
         }
 
         void Start()
@@ -120,7 +127,11 @@ namespace Cardstorm.Audio
             if (spawner == null) return menuTrack;
             if (bosses.Count > 0)
             {
-                if (finalBossTrack != null && bosses.Contains(finalBossId)) return finalBossTrack;
+                if (bosses.Contains(finalBossId))
+                {
+                    if (finalPhaseTrack != null && finalBossPhase >= finalPhaseFrom) return finalPhaseTrack;
+                    if (finalBossTrack != null) return finalBossTrack;
+                }
                 if (bossTrack != null) return bossTrack;
             }
             var track = level switch
@@ -173,7 +184,16 @@ namespace Cardstorm.Audio
             (paused ? pausedSnapshot : normalSnapshot).TransitionTo(snapshotTime);
         }
 
-        void OnBossSpawned(double time, string bossId) => bosses.Add(bossId ?? string.Empty);
+        void OnBossSpawned(double time, string bossId)
+        {
+            bosses.Add(bossId ?? string.Empty);
+            if (bossId == finalBossId) finalBossPhase = 0;
+        }
+
+        void OnBossPhaseChanged(double time, string bossId, int phase)
+        {
+            if (bossId == finalBossId) finalBossPhase = phase;
+        }
 
         void OnBossGone(double time, string bossId) => bosses.Remove(bossId ?? string.Empty);
     }

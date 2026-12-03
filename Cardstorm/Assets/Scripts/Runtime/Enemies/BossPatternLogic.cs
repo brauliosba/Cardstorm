@@ -1,6 +1,6 @@
 namespace Cardstorm.Enemies
 {
-    public enum BossPattern { Summon, Charge, Ring }
+    public enum BossPattern { Summon, Charge, Ring, Strike, Storm }
     public enum PatternState { Chase, Windup, Busy, Retreat }
     public enum PatternAction { None, StartWindup, Fire, StartCharge }
 
@@ -15,8 +15,12 @@ namespace Cardstorm.Enemies
         public readonly bool ChargeEnabled;
         public readonly bool RingEnabled;
 
+        // Orden propio de la fase. Vacío: invocar, embestir y anillo.
+        readonly BossPattern[] order;
+        public BossPattern[] Order => order ?? DefaultOrder;
+
         public PatternSettings(float interval, float firstDelay, float summonWindup, float ringWindup,
-            bool summonEnabled = true, bool chargeEnabled = true, bool ringEnabled = true)
+            bool summonEnabled = true, bool chargeEnabled = true, bool ringEnabled = true, BossPattern[] order = null)
         {
             Interval = interval;
             FirstDelay = firstDelay;
@@ -25,22 +29,29 @@ namespace Cardstorm.Enemies
             SummonEnabled = summonEnabled;
             ChargeEnabled = chargeEnabled;
             RingEnabled = ringEnabled;
+            this.order = order != null && order.Length > 0 ? order : null;
         }
 
-        public bool IsEnabled(BossPattern pattern) =>
-            pattern == BossPattern.Summon ? SummonEnabled : pattern == BossPattern.Charge ? ChargeEnabled : RingEnabled;
+        static readonly BossPattern[] DefaultOrder = { BossPattern.Summon, BossPattern.Charge, BossPattern.Ring };
+
+        // Rayos y zonas no tienen interruptor: solo salen si están en el orden.
+        public bool IsEnabled(BossPattern pattern) => pattern switch
+        {
+            BossPattern.Summon => SummonEnabled,
+            BossPattern.Charge => ChargeEnabled,
+            BossPattern.Ring => RingEnabled,
+            _ => true,
+        };
 
         public float WindupOf(BossPattern pattern) =>
             pattern == BossPattern.Summon ? SummonWindup : pattern == BossPattern.Ring ? RingWindup : 0f;
     }
 
-    // Ciclo de patrones del jefe: invoca, embiste y dispara un anillo, siempre en ese orden.
+    // Ciclo de patrones del jefe en el orden de los ajustes (por defecto invoca, embiste y dispara un anillo).
     // Los patrones desactivados se saltan.
     // Dice qué hacer en cada paso; EnemyManager lo ejecuta.
     public sealed class BossPatternLogic
     {
-        static readonly BossPattern[] Order = { BossPattern.Summon, BossPattern.Charge, BossPattern.Ring };
-
         int next;
         float windupTimer;
 
@@ -57,7 +68,7 @@ namespace Cardstorm.Enemies
         public void Reset(in PatternSettings s)
         {
             State = PatternState.Chase;
-            Current = Order[0];
+            Current = s.Order[0];
             next = 0;
             windupTimer = 0f;
             WindupProgress = 0f;
@@ -67,10 +78,11 @@ namespace Cardstorm.Enemies
         // Pasa al siguiente patrón activo. Sin ninguno, false.
         bool TakeNext(in PatternSettings s)
         {
-            for (int i = 0; i < Order.Length; i++)
+            var order = s.Order;
+            for (int i = 0; i < order.Length; i++)
             {
-                var pattern = Order[next];
-                next = (next + 1) % Order.Length;
+                var pattern = order[next % order.Length];
+                next = (next + 1) % order.Length;
                 if (!s.IsEnabled(pattern)) continue;
                 Current = pattern;
                 return true;

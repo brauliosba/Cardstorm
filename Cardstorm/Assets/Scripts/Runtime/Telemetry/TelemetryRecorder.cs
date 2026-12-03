@@ -75,6 +75,7 @@ namespace Cardstorm.Telemetry
             RunEvents.BossSpawned += OnBossSpawned;
             RunEvents.BossKilled += OnBossKilled;
             RunEvents.BossRetreated += OnBossRetreated;
+            RunEvents.BossPhaseChanged += OnBossPhaseChanged;
             RunEvents.RareCardTaken += OnRareCardTaken;
             RunEvents.CheatUsed += OnCheatUsed;
             RunEvents.RunWon += OnRunWon;
@@ -113,6 +114,7 @@ namespace Cardstorm.Telemetry
             RunEvents.BossSpawned -= OnBossSpawned;
             RunEvents.BossKilled -= OnBossKilled;
             RunEvents.BossRetreated -= OnBossRetreated;
+            RunEvents.BossPhaseChanged -= OnBossPhaseChanged;
             RunEvents.RareCardTaken -= OnRareCardTaken;
             RunEvents.CheatUsed -= OnCheatUsed;
             RunEvents.RunWon -= OnRunWon;
@@ -362,6 +364,9 @@ namespace Cardstorm.Telemetry
             telemetry.OnBossRetreated(time, bossId);
             Event(time, "jefe_huye", bossId, null, null);
         }
+
+        // Fase contando desde 1.
+        void OnBossPhaseChanged(double time, string bossId, int phase) => Event(time, "jefe_fase", bossId, null, phase + 1);
 
         void OnRareCardTaken(double time, string cardId) => Event(time, "rara", cardId, null, null);
 

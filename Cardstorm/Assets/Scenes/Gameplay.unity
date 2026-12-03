@@ -686,7 +686,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 8.4375
+  orthographic size: 6.75
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -853,10 +853,13 @@ MonoBehaviour:
   flowField: {fileID: 350652525}
   projectiles: {fileID: 355111579}
   map: {fileID: 1816950341}
+  zones: {fileID: 0}
   deathVfx: {fileID: 876539390674624426, guid: 5b4f32dc043ec40eeb95f2eeb0d8ae08, type: 3}
   deathChunksVfx: {fileID: 96014255814617626, guid: c0b81234e34cd64ab46a302e53a3969c, type: 3}
   vfx: {fileID: 1215376949}
-  cameraShake: {fileID: 0}
+  cameraShake: {fileID: 1894500779}
+  phaseShake: 0.5
+  phaseShakeDuration: 0.4
   despawnDistance: 60
   despawnTime: 5
 --- !u!114 &350652525
@@ -3952,13 +3955,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 200
-  m_fontSizeBase: 200
+  m_fontSize: 250
+  m_fontSizeBase: 250
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -4724,6 +4727,8 @@ MonoBehaviour:
   bossTrack: {fileID: 8300000, guid: 0b0ff2866770bcd44892fbf6a2874672, type: 3}
   finalBossTrack: {fileID: 8300000, guid: dc0b66ad2d0f8a041bd820cf3aeaac48, type: 3}
   finalBossId: ojo_tormenta
+  finalPhaseTrack: {fileID: 0}
+  finalPhaseFrom: 2
   volume: 1
   crossfade: 2
 --- !u!114 &1003975572

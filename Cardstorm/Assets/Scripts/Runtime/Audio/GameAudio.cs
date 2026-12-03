@@ -75,6 +75,7 @@ namespace Cardstorm.Audio
             {
                 enemies.EnemyKilled += OnEnemyKilled;
                 enemies.BossWindupStarted += OnBossWindup;
+                enemies.BossPhaseChanged += OnBossPhaseChanged;
             }
             DamageEvents.EnemyDamaged += OnEnemyDamaged;
             RunEvents.XpGained += OnXp;
@@ -105,6 +106,7 @@ namespace Cardstorm.Audio
             {
                 enemies.EnemyKilled -= OnEnemyKilled;
                 enemies.BossWindupStarted -= OnBossWindup;
+                enemies.BossPhaseChanged -= OnBossPhaseChanged;
             }
             DamageEvents.EnemyDamaged -= OnEnemyDamaged;
             RunEvents.XpGained -= OnXp;
@@ -150,6 +152,8 @@ namespace Cardstorm.Audio
         void OnEnemyKilled(Enemy enemy, Vector2 position) => Play(enemyDeath);
 
         void OnBossWindup(Enemy boss, BossPattern pattern) => Play(bossWarning);
+
+        void OnBossPhaseChanged(Enemy boss, int phase) => Play(bossWarning);
 
         void OnPlayerDamaged(float amount) => Play(playerHurt);
 

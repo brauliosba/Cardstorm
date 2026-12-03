@@ -52,6 +52,44 @@ MonoBehaviour:
   ringRange: 14
   ringRadius: 0.2
   ringColor: {r: 0.2, g: 0.75, b: 0.647, a: 1}
+  phases:
+  - name: Fase 1
+    healthFraction: 1
+    patternInterval: 8
+    order: 030000000200000001000000
+    ringCount: 16
+    summonCount: 0
+    support:
+    - definition: {fileID: 11400000, guid: ce2dbab91483a8241b9a0e3aeb9990ea, type: 2}
+      count: 20
+      formation: 0
+    transitionPause: 1.5
+  - name: Fase 2
+    healthFraction: 0.66
+    patternInterval: 6
+    order: 03000000020000000000000001000000
+    ringCount: 20
+    summonCount: 8
+    support:
+    - definition: {fileID: 11400000, guid: a074a7a9acb43a84e94e34b38b71b5cb, type: 2}
+      count: 16
+      formation: 1
+    - definition: {fileID: 11400000, guid: db1a024588a1657499642882e25a42a9, type: 2}
+      count: 6
+      formation: 1
+    transitionPause: 1.5
+  - name: Fase 3
+    healthFraction: 0.33
+    patternInterval: 5
+    order: 04000000030000000200000001000000
+    ringCount: 24
+    summonCount: 0
+    support:
+    - definition: {fileID: 11400000, guid: c300d01d7e04d624196b682656444df1, type: 2}
+      count: 2
+      formation: 3
+    transitionPause: 1.5
+  phaseFirstDelay: 1
   isBoss: 1
   shape: 4
   color: {r: 0.24705882, g: 0.44705883, b: 0.9490196, a: 1}

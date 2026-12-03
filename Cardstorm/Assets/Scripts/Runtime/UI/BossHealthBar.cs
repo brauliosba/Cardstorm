@@ -1,3 +1,4 @@
+using Cardstorm.Enemies;
 using Cardstorm.Spawning;
 using TMPro;
 using UnityEngine;
@@ -19,12 +20,15 @@ namespace Cardstorm.UI
         [SerializeField] TMP_Text timerText;
         [Tooltip("En los últimos segundos el tiempo se pone en rojo.")]
         [SerializeField, Min(0f)] float warningTime = 10f;
+        [Tooltip("Opcional. Marcas finas en los umbrales de fase, hijas de un rect del mismo ancho que la barra. Las que sobran se ocultan.")]
+        [SerializeField] RectTransform[] phaseMarks;
 
         CanvasGroup group;
         string shownName;
         float shownFraction = -1f;
         int shownSeconds = int.MinValue;
         Color timerColor;
+        EnemyDefinition markedBoss;
 
         void Awake()
         {
@@ -48,6 +52,8 @@ namespace Cardstorm.UI
                 return;
             }
 
+            if (boss.Definition != markedBoss) PlaceMarks(boss.Definition);
+
             string bossName = bosses.CurrentName;
             if (!ReferenceEquals(bossName, shownName))
             {
@@ -63,6 +69,24 @@ namespace Cardstorm.UI
             }
 
             UpdateTimer(bosses.CurrentTimeLeft);
+        }
+
+        // La marca i va en el umbral de la fase i + 1.
+        void PlaceMarks(EnemyDefinition boss)
+        {
+            markedBoss = boss;
+            if (phaseMarks == null) return;
+            for (int i = 0; i < phaseMarks.Length; i++)
+            {
+                var mark = phaseMarks[i];
+                if (mark == null) continue;
+                var phase = boss.HasPhases && i + 1 < boss.phases.Length ? boss.phases[i + 1] : null;
+                mark.gameObject.SetActive(phase != null);
+                if (phase == null) continue;
+                mark.anchorMin = new Vector2(phase.healthFraction, 0f);
+                mark.anchorMax = new Vector2(phase.healthFraction, 1f);
+                mark.anchoredPosition = new Vector2(0f, mark.anchoredPosition.y);
+            }
         }
 
         // Solo reescribe el texto cuando cambia el segundo.

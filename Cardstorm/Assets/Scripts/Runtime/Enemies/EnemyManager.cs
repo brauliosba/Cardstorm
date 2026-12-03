@@ -20,6 +20,8 @@ namespace Cardstorm.Enemies
         [SerializeField] ProjectileManager projectiles;
         [Tooltip("Para que las invocaciones no caigan en obstáculos. Si se deja vacío, se busca en la escena.")]
         [SerializeField] MapBounds map;
+        [Tooltip("Para los rayos del jefe. Si se deja vacío, se busca en la escena.")]
+        [SerializeField] ZoneManager zones;
 
         [Header("Muerte")]
         [Tooltip("Nube al morir. Dibujada para un enemigo de 1 u: se escala con el diámetro.")]
@@ -31,6 +33,11 @@ namespace Cardstorm.Enemies
         [Tooltip("Si se deja vacío, se busca en la escena.")]
         [SerializeField] CameraShake cameraShake;
 
+        [Header("Cambio de fase del jefe")]
+        [Tooltip("Sacudida de cámara al cambiar de fase. 0 = ninguna.")]
+        [SerializeField, Min(0f)] float phaseShake = 0.5f;
+        [SerializeField, Min(0f)] float phaseShakeDuration = 0.4f;
+
         [Header("Despawn de seguridad")]
         [Tooltip("Si un enemigo pasa más de despawnTime segundos a más de esta distancia del jugador, se recicla.")]
         [SerializeField, Min(1f)] float despawnDistance = 60f;
@@ -38,6 +45,9 @@ namespace Cardstorm.Enemies
 
         // Segundos entre parpadeos durante el aviso de la embestida.
         const float ChargeBlinkInterval = 0.1f;
+
+        // Hueco entre el borde de una zona de tormenta y el jugador al aparecer.
+        const float StormClearance = 1f;
 
         readonly List<Enemy> active = new(600);
         readonly Dictionary<EnemyDefinition, int> aliveByType = new();
@@ -48,6 +58,8 @@ namespace Cardstorm.Enemies
         public event Action<Enemy> EnemyDespawned;
         // Un jefe empieza el aviso de un ataque (invocar, anillo o embestida).
         public event Action<Enemy, BossPattern> BossWindupStarted;
+        // Un jefe entra en una fase nueva (0 = la primera, que no avisa).
+        public event Action<Enemy, int> BossPhaseChanged;
 
         public int AliveCount => active.Count;
         public int TotalSpawned { get; private set; }
@@ -62,6 +74,7 @@ namespace Cardstorm.Enemies
         {
             if (projectiles == null) projectiles = FindFirstObjectByType<ProjectileManager>();
             if (map == null) map = FindFirstObjectByType<MapBounds>();
+            if (zones == null) zones = FindFirstObjectByType<ZoneManager>();
             if (vfx == null) vfx = FindFirstObjectByType<VfxManager>();
             if (cameraShake == null) cameraShake = FindFirstObjectByType<CameraShake>();
         }
@@ -91,9 +104,32 @@ namespace Cardstorm.Enemies
         {
             Vector2 position = enemy.Body.position;
             TotalKilled++;
+            // Sus rayos y zonas no siguen dañando durante la muerte.
+            if (enemy.IsBoss && zones != null) zones.ClearHostile();
             EnemyKilled?.Invoke(enemy, position);
             PlayDeathVfx(enemy, position);
             Remove(enemy);
+        }
+
+        // Lo llama Enemy al cruzar un umbral de vida. Corta el patrón en curso y empieza la pausa del cambio.
+        internal void NotifyPhaseChanged(Enemy enemy, int phase)
+        {
+            var p = enemy.Definition.PhaseAt(phase);
+            enemy.Charge.Reset();
+            enemy.HideChargeTelegraph();
+            enemy.SetBlink(false);
+            enemy.PhaseTransitionTimer = p != null ? p.transitionPause : 0f;
+            if (!enemy.IsChangingPhase) EndPhaseChange(enemy);
+
+            if (phaseShake > 0f && cameraShake != null) cameraShake.AddShake(phaseShake, phaseShakeDuration);
+            BossPhaseChanged?.Invoke(enemy, phase);
+        }
+
+        void EndPhaseChange(Enemy enemy)
+        {
+            enemy.PhaseTransitionTimer = 0f;
+            enemy.SetBlink(false);
+            enemy.Patterns.Reset(enemy.Definition.PatternSettingsFor(enemy.Phase));
         }
 
         // Los jefes llevan su propia muerte: escalada a su tamaño, la común queda demasiado gruesa.
@@ -172,6 +208,16 @@ namespace Cardstorm.Enemies
                     continue;
                 }
 
+                // Cambio de fase: quieto, parpadeando y sin recibir daño.
+                if (enemy.IsChangingPhase)
+                {
+                    enemy.PhaseTransitionTimer -= dt;
+                    body.linearVelocity = Vector2.zero;
+                    if (enemy.IsChangingPhase) enemy.SetBlink((int)(enemy.PhaseTransitionTimer / ChargeBlinkInterval) % 2 == 0);
+                    else EndPhaseChange(enemy);
+                    continue;
+                }
+
                 Vector2 chaseDir = flowField != null && !boss ? flowField.GetDirection(pos) : (playerPos - pos).normalized;
 
                 var behaviour = enemy.Definition.behaviour;
@@ -198,12 +244,12 @@ namespace Cardstorm.Enemies
             return enemy.RetreatFinished;
         }
 
-        // Persigue y alterna invocar, embestir y disparar un anillo. Quieto y parpadeando durante cada aviso.
+        // Persigue y alterna los patrones de su fase. Quieto y parpadeando durante cada aviso.
         Vector2 Patterns(Enemy enemy, Vector2 pos, Vector2 playerPos, Vector2 chaseDir, float dt)
         {
             var def = enemy.Definition;
             var patterns = enemy.Patterns;
-            var settings = def.PatternSettings;
+            var settings = def.PatternSettingsFor(enemy.Phase);
 
             // La embestida del patrón solo avanza mientras dura: en Approach empezaría sola.
             bool chargeFinished = enemy.Charge.State == ChargeState.Approach;
@@ -230,6 +276,8 @@ namespace Cardstorm.Enemies
                     enemy.SetBlink(false);
                     if (patterns.Current == BossPattern.Summon) Summon(enemy, pos, playerPos);
                     else if (patterns.Current == BossPattern.Ring) Ring(enemy, pos);
+                    else if (patterns.Current == BossPattern.Strike) Strike(enemy, playerPos);
+                    else if (patterns.Current == BossPattern.Storm) Storm(enemy, playerPos);
                     return Vector2.zero;
             }
 
@@ -248,12 +296,13 @@ namespace Cardstorm.Enemies
         {
             var def = boss.Definition;
             var summon = def.summonDefinition;
-            if (summon == null || def.summonCount <= 0) return;
+            int count = def.SummonCountFor(boss.Phase);
+            if (summon == null || count <= 0) return;
 
             float distance = def.radius + def.summonRadius;
-            float step = 2f * Mathf.PI / def.summonCount;
+            float step = 2f * Mathf.PI / count;
             float phase = UnityEngine.Random.value * step;
-            for (int i = 0; i < def.summonCount; i++)
+            for (int i = 0; i < count; i++)
             {
                 float angle = phase + i * step;
                 Vector2 point = pos + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
@@ -266,17 +315,55 @@ namespace Cardstorm.Enemies
         void Ring(Enemy boss, Vector2 pos)
         {
             var def = boss.Definition;
-            if (projectiles == null || def.ringCount <= 0) return;
+            int count = def.RingCountFor(boss.Phase);
+            if (projectiles == null || count <= 0) return;
 
-            float step = 2f * Mathf.PI / def.ringCount;
+            float step = 2f * Mathf.PI / count;
             float start = boss.RingTurn;
             boss.RingTurn = (start + step * 0.5f) % step;
-            for (int i = 0; i < def.ringCount; i++)
+            for (int i = 0; i < count; i++)
             {
                 float angle = start + i * step;
                 Vector2 dir = new(Mathf.Cos(angle), Mathf.Sin(angle));
                 projectiles.LaunchHostile(pos + dir * (def.radius + def.ringRadius), dir, def.ringSpeed,
                     def.ringRange, def.ringRadius, def.ringDamage, def.ringColor, def.id);
+            }
+        }
+
+        // Rayos con aviso en el suelo: uno donde está el jugador y el resto a su alrededor.
+        // Son zonas hostiles de un solo tic: el escudo y la invulnerabilidad los paran como cualquier golpe.
+        void Strike(Enemy boss, Vector2 playerPos)
+        {
+            var def = boss.Definition;
+            if (zones == null || def.strikeCount <= 0) return;
+
+            float phase = UnityEngine.Random.value * 2f * Mathf.PI;
+            float scale = def.strikeRadius / def.strikeVfxRadius;
+            for (int i = 0; i < def.strikeCount; i++)
+            {
+                StrikeLayout.Offset(i, def.strikeCount, def.strikeSpread, phase, out float x, out float y);
+                zones.PlaceHostile(playerPos + new Vector2(x, y), def.strikeRadius, 0f, 1f, def.strikeDamage,
+                    def.strikeColor, def.id, def.strikeWarning, def.strikeVfx, scale);
+            }
+        }
+
+        // Zonas que dañan un rato alrededor del jugador: le quitan espacio sin cerrarlo.
+        // Nunca aparecen encima de él ni fuera del mapa; una zona sin sitio no sale.
+        void Storm(Enemy boss, Vector2 playerPos)
+        {
+            var def = boss.Definition;
+            if (zones == null || def.stormCount <= 0) return;
+
+            var rect = map != null ? map.Rect : new Rect(-1e5f, -1e5f, 2e5f, 2e5f);
+            float phase = UnityEngine.Random.value * 2f * Mathf.PI;
+            float scale = def.stormRadius / def.stormVfxRadius;
+            for (int i = 0; i < def.stormCount; i++)
+            {
+                if (!StormLayout.Center(i, def.stormCount, playerPos.x, playerPos.y, def.stormDistance, def.stormRadius,
+                        StormClearance, rect.xMin, rect.yMin, rect.xMax, rect.yMax, phase, out float x, out float y))
+                    continue;
+                zones.PlaceHostile(new Vector2(x, y), def.stormRadius, def.stormDuration, def.stormTickInterval,
+                    def.stormTickDamage, def.stormColor, def.id, def.stormWarning, def.stormVfx, scale);
             }
         }
 

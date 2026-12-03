@@ -1,3 +1,4 @@
+using Cardstorm.Spawning;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -9,6 +10,36 @@ namespace Cardstorm.Enemies
     // Charge: embiste tras un aviso cuando el jugador está cerca (Coloso).
     // Patterns: persigue y alterna invocar, embestir y disparar un anillo (jefes).
     public enum EnemyBehaviour { Chase, KeepDistance, Charge, Patterns }
+
+    // Enemigos que aparecen cuando el jefe entra en una fase.
+    [System.Serializable]
+    public class BossSupport
+    {
+        public EnemyDefinition definition;
+        [Min(0)] public int count;
+        public WaveFormation formation;
+    }
+
+    // Fase de un jefe: empieza cuando su vida baja de healthFraction.
+    [System.Serializable]
+    public class BossPhase
+    {
+        public string name;
+        [Tooltip("Empieza cuando la vida baja de esta fracción. En la primera fase se ignora.")]
+        [Range(0f, 1f)] public float healthFraction = 1f;
+        [Tooltip("Segundos entre el inicio de un patrón y el del siguiente.")]
+        [Min(0.5f)] public float patternInterval = 8f;
+        [Tooltip("Patrones en orden. Vacío: invocar, embestir y anillo.")]
+        public BossPattern[] order;
+        [Tooltip("Proyectiles del anillo. 0: los de la definición.")]
+        [Min(0)] public int ringCount;
+        [Tooltip("Enemigos por invocación. 0: los de la definición.")]
+        [Min(0)] public int summonCount;
+        [Tooltip("Enemigos que aparecen al entrar en la fase.")]
+        public BossSupport[] support;
+        [Tooltip("Segundos quieto e invulnerable al entrar. En la primera fase se ignora.")]
+        [Min(0f)] public float transitionPause = 1.5f;
+    }
 
     // Datos de un tipo de enemigo. Se editan en el inspector.
     [CreateAssetMenu(fileName = "EnemyDefinition_", menuName = "Cardstorm/Enemy Definition")]
@@ -101,9 +132,83 @@ namespace Cardstorm.Enemies
         [Min(0.02f)] public float ringRadius = 0.2f;
         public Color ringColor = new(0.2f, 0.75f, 0.647f, 1f);
 
+        [Tooltip("Rayos por patrón: uno sobre el jugador y el resto en un anillo. Solo salen si Strike está en el orden de la fase.")]
+        [Min(1)] public int strikeCount = 5;
+        [Tooltip("Distancia al jugador del anillo de rayos.")]
+        [Min(0f)] public float strikeSpread = 3f;
+        [Min(0.1f)] public float strikeRadius = 1.5f;
+        [Min(0f)] public float strikeDamage = 15f;
+        [Tooltip("Segundos de aviso en el suelo antes de cada rayo.")]
+        [Min(0f)] public float strikeWarning = 1f;
+        [Tooltip("Impacto del rayo. Vacío: el círculo del color.")]
+        public ParticleSystem strikeVfx;
+        [Tooltip("Radio para el que está dibujado el VFX: se escala con strikeRadius.")]
+        [Min(0.1f)] public float strikeVfxRadius = 1.5f;
+        public Color strikeColor = new(0.2f, 0.75f, 0.647f, 1f);
+
+        [Tooltip("Zonas por patrón, repartidas alrededor del jugador. Solo salen si Storm está en el orden de la fase.")]
+        [Min(1)] public int stormCount = 3;
+        [Tooltip("Distancia del jugador al centro de cada zona. Nunca aparecen encima de él.")]
+        [Min(0f)] public float stormDistance = 5f;
+        [Min(0.1f)] public float stormRadius = 3f;
+        [Tooltip("Segundos de aviso en el suelo antes del primer tic.")]
+        [Min(0f)] public float stormWarning = 1f;
+        [Tooltip("Segundos que daña cada zona tras el aviso.")]
+        [Min(0.1f)] public float stormDuration = 8f;
+        [Min(0.05f)] public float stormTickInterval = 0.5f;
+        [Tooltip("Daño por tic al jugador si está dentro.")]
+        [Min(0f)] public float stormTickDamage = 8f;
+        [Tooltip("Bucle de la zona. Vacío: el círculo del color late en cada tic.")]
+        public ParticleSystem stormVfx;
+        [Tooltip("Radio para el que está dibujado el VFX: se escala con stormRadius.")]
+        [Min(0.1f)] public float stormVfxRadius = 3f;
+        public Color stormColor = new(0.2f, 0.75f, 0.647f, 1f);
+
         public PatternSettings PatternSettings =>
             new(patternInterval, patternFirstDelay, summonWindup, ringWindup,
                 summonEnabled: summonDefinition != null && summonCount > 0, ringEnabled: ringCount > 0);
+
+        [Header("Fases (solo Patterns)")]
+        [Tooltip("Vacío: una sola fase con los valores de Patrones.")]
+        public BossPhase[] phases;
+        [Tooltip("Segundos desde el cambio de fase hasta su primer patrón.")]
+        [Min(0f)] public float phaseFirstDelay = 1f;
+
+        public bool HasPhases => phases != null && phases.Length > 0;
+
+        // Sin fases, null.
+        public BossPhase PhaseAt(int phase) => HasPhases ? phases[Mathf.Clamp(phase, 0, phases.Length - 1)] : null;
+
+        // Para BossPhaseLogic. Sin fases, null.
+        public float[] PhaseThresholds()
+        {
+            if (!HasPhases) return null;
+            var thresholds = new float[phases.Length];
+            for (int i = 0; i < phases.Length; i++) thresholds[i] = phases[i].healthFraction;
+            return thresholds;
+        }
+
+        public int RingCountFor(int phase)
+        {
+            var p = PhaseAt(phase);
+            return p != null && p.ringCount > 0 ? p.ringCount : ringCount;
+        }
+
+        public int SummonCountFor(int phase)
+        {
+            var p = PhaseAt(phase);
+            return p != null && p.summonCount > 0 ? p.summonCount : summonCount;
+        }
+
+        // Sin fases, los mismos que PatternSettings.
+        public PatternSettings PatternSettingsFor(int phase)
+        {
+            var p = PhaseAt(phase);
+            if (p == null) return PatternSettings;
+            return new(p.patternInterval, phase == 0 ? patternFirstDelay : phaseFirstDelay, summonWindup, ringWindup,
+                summonEnabled: summonDefinition != null && SummonCountFor(phase) > 0,
+                ringEnabled: RingCountFor(phase) > 0, order: p.order);
+        }
 
         [Header("Jefe")]
         [Tooltip("Un jefe no se recicla por distancia, atraviesa los obstáculos y persigue en línea recta.")]
