@@ -79,6 +79,7 @@ namespace Cardstorm.Enemies
         // Embestida (Charge). La dirección se fija al empezar el aviso.
         internal ChargeLogic Charge { get; private set; }
         internal Vector2 ChargeDirection { get; set; }
+        internal float ChargeTrailCarry { get; set; }
 
         // Patrones (Patterns). RingTurn es el giro en radianes del siguiente anillo.
         internal BossPatternLogic Patterns { get; private set; }
@@ -142,6 +143,7 @@ namespace Cardstorm.Enemies
             FireTimer = definition.fireInterval * Random.Range(0.5f, 1.5f);
             Charge.Reset();
             ChargeDirection = Vector2.zero;
+            ChargeTrailCarry = 0f;
             HideChargeTelegraph();
             Phases.Reset(definition.isBoss ? definition.PhaseThresholds() : null);
             PhaseTransitionTimer = 0f;

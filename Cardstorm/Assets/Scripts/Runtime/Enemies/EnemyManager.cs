@@ -46,6 +46,9 @@ namespace Cardstorm.Enemies
         // Segundos entre parpadeos durante el aviso de la embestida.
         const float ChargeBlinkInterval = 0.1f;
 
+        // El polvo de la embestida sale a esta fracción del radio por detrás del centro.
+        const float ChargeTrailBack = 0.85f;
+
         // Hueco entre el borde de una zona de tormenta y el jugador al aparecer.
         const float StormClearance = 1f;
 
@@ -260,6 +263,7 @@ namespace Cardstorm.Enemies
             {
                 case PatternAction.StartWindup:
                     BossWindupStarted?.Invoke(enemy, patterns.Current);
+                    if (patterns.Current == BossPattern.Ring && vfx != null) vfx.Burst(def.ringWindupVfx, pos);
                     break;
 
                 case PatternAction.StartCharge:
@@ -317,6 +321,7 @@ namespace Cardstorm.Enemies
             var def = boss.Definition;
             int count = def.RingCountFor(boss.Phase);
             if (projectiles == null || count <= 0) return;
+            if (vfx != null) vfx.Burst(def.ringFireVfx, pos);
 
             float step = 2f * Mathf.PI / count;
             float start = boss.RingTurn;
@@ -326,7 +331,7 @@ namespace Cardstorm.Enemies
                 float angle = start + i * step;
                 Vector2 dir = new(Mathf.Cos(angle), Mathf.Sin(angle));
                 projectiles.LaunchHostile(pos + dir * (def.radius + def.ringRadius), dir, def.ringSpeed,
-                    def.ringRange, def.ringRadius, def.ringDamage, def.ringColor, def.id);
+                    def.ringRange, def.ringRadius, def.ringDamage, def.ringColor, def.id, def.ringLook);
             }
         }
 
@@ -405,15 +410,30 @@ namespace Cardstorm.Enemies
                     {
                         enemy.HideChargeTelegraph();
                         enemy.SetBlink(false);
+                        enemy.ChargeTrailCarry = 0f;
                     }
+                    ChargeTrail(enemy, pos, chargeSpeed * dt);
                     return enemy.ChargeDirection * chargeSpeed;
 
                 case ChargeState.Recover:
+                    if (before == ChargeState.Charging && vfx != null) vfx.Burst(def.chargeStopVfx, pos);
                     return Vector2.zero;
 
                 default:
                     return chaseDir * enemy.CurrentSpeed;
             }
+        }
+
+        // Polvo del tramo que va a recorrer, detrás del cuerpo para que salga por su espalda.
+        void ChargeTrail(Enemy enemy, Vector2 pos, float step)
+        {
+            var prefab = enemy.Definition.chargeTrailVfx;
+            if (prefab == null || vfx == null || step <= 0f) return;
+
+            Vector2 back = pos - enemy.ChargeDirection * (enemy.Definition.radius * ChargeTrailBack);
+            float carry = enemy.ChargeTrailCarry;
+            vfx.Trail(prefab, back, back + enemy.ChargeDirection * step, ref carry);
+            enemy.ChargeTrailCarry = carry;
         }
 
         // Se acerca hasta la distancia preferida, retrocede si el jugador se acerca demasiado y dispara con línea de visión.

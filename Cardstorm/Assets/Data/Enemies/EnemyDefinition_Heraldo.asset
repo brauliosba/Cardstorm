@@ -39,6 +39,8 @@ MonoBehaviour:
   chargeDistance: 12
   chargeRecover: 0.8
   chargeCooldown: 3
+  chargeTrailVfx: {fileID: 6029322919028757818, guid: 43a1ef2884676a7db7b9a3a3808e849c, type: 3}
+  chargeStopVfx: {fileID: 876539390674624426, guid: 8ba21f0d8ba923ff12455ca0b2ce5645, type: 3}
   patternInterval: 8
   patternFirstDelay: 3
   summonDefinition: {fileID: 0}
@@ -52,6 +54,29 @@ MonoBehaviour:
   ringRange: 14
   ringRadius: 0.2
   ringColor: {r: 0.2, g: 0.75, b: 0.647, a: 1}
+  ringLook: {fileID: 11400000, guid: ebfb1ea9aec16fa188e7006840f91ae7, type: 2}
+  ringWindupVfx: {fileID: 876539390674624426, guid: aa3fc6d04e583c2de09adeed04640128, type: 3}
+  ringFireVfx: {fileID: 876539390674624426, guid: d711d48f178b22b2375e6a4e0f69b733, type: 3}
+  strikeCount: 5
+  strikeSpread: 3
+  strikeRadius: 1.5
+  strikeDamage: 15
+  strikeWarning: 1
+  strikeVfx: {fileID: 0}
+  strikeVfxRadius: 1.5
+  strikeColor: {r: 0.2, g: 0.75, b: 0.647, a: 1}
+  stormCount: 3
+  stormDistance: 5
+  stormRadius: 3
+  stormWarning: 1
+  stormDuration: 8
+  stormTickInterval: 0.5
+  stormTickDamage: 8
+  stormVfx: {fileID: 0}
+  stormVfxRadius: 3
+  stormColor: {r: 0.2, g: 0.75, b: 0.647, a: 1}
+  phases: []
+  phaseFirstDelay: 1
   isBoss: 1
   shape: 3
   color: {r: 0.2, g: 0.7490196, b: 0.64705884, a: 1}

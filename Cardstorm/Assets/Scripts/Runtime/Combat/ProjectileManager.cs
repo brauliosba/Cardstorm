@@ -59,8 +59,9 @@ namespace Cardstorm.Combat
             => Spawn(origin, dir, speed, maxDistance, radius, damage, pierce, color, false, fullHits, extraHitDamage, in source, null, look);
 
         // Proyectil enemigo: daña al jugador y se destruye contra obstáculos. sourceId: id del enemigo que dispara.
-        public void LaunchHostile(Vector2 origin, Vector2 dir, float speed, float maxDistance, float radius, float damage, Color color, string sourceId)
-            => Spawn(origin, dir, speed, maxDistance, radius, damage, 0, color, true, -1, 1f, DamageSource.None, sourceId, null);
+        public void LaunchHostile(Vector2 origin, Vector2 dir, float speed, float maxDistance, float radius, float damage, Color color, string sourceId,
+            ProjectileVfx look = null)
+            => Spawn(origin, dir, speed, maxDistance, radius, damage, 0, color, true, -1, 1f, DamageSource.None, sourceId, look);
 
         void Spawn(Vector2 origin, Vector2 dir, float speed, float maxDistance, float radius, float damage, int pierce, Color color, bool hostile,
             int fullHits, float extraHitDamage, in DamageSource source, string hostileSourceId, ProjectileVfx look)
@@ -116,6 +117,7 @@ namespace Cardstorm.Combat
                     // Se consume aunque el jugador sea invulnerable en ese momento.
                     if (!collider.TryGetComponent(out PlayerHealth player)) continue;
                     player.TakeDamage(p.Damage, p.HostileSourceId, HitKind.Projectile);
+                    Impact(p, at);
                     return false;
                 }
 

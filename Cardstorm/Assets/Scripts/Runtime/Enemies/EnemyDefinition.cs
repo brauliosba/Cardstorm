@@ -1,3 +1,4 @@
+using Cardstorm.Combat;
 using Cardstorm.Spawning;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -103,6 +104,10 @@ namespace Cardstorm.Enemies
         [Min(0f)] public float chargeRecover = 0.6f;
         [Tooltip("Segundos desde el final de la recuperación hasta que puede volver a avisar.")]
         [Min(0f)] public float chargeCooldown = 3f;
+        [Tooltip("Polvo que deja mientras embiste. Su Rate over Distance marca cada cuánto.")]
+        public ParticleSystem chargeTrailVfx;
+        [Tooltip("Al frenar la embestida.")]
+        public ParticleSystem chargeStopVfx;
 
         public ChargeSettings ChargeSettings =>
             new(chargeTriggerRange, chargeWindup, chargeSpeed, chargeDistance, chargeRecover, chargeCooldown);
@@ -131,6 +136,12 @@ namespace Cardstorm.Enemies
         [Min(0.1f)] public float ringRange = 14f;
         [Min(0.02f)] public float ringRadius = 0.2f;
         public Color ringColor = new(0.2f, 0.75f, 0.647f, 1f);
+        [Tooltip("Aspecto de los proyectiles del anillo. Vacío: el círculo de ringColor.")]
+        public ProjectileVfx ringLook;
+        [Tooltip("Durante el aviso del anillo. Dura ringWindup.")]
+        public ParticleSystem ringWindupVfx;
+        [Tooltip("Al soltar el anillo.")]
+        public ParticleSystem ringFireVfx;
 
         [Tooltip("Rayos por patrón: uno sobre el jugador y el resto en un anillo. Solo salen si Strike está en el orden de la fase.")]
         [Min(1)] public int strikeCount = 5;

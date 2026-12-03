@@ -39,6 +39,8 @@ MonoBehaviour:
   chargeDistance: 9
   chargeRecover: 0.6
   chargeCooldown: 3
+  chargeTrailVfx: {fileID: 6029322919028757818, guid: 76ec445a5a316cce2372ed7fe2ae2f95, type: 3}
+  chargeStopVfx: {fileID: 876539390674624426, guid: 9e2071a06822bbedffae6a09b700f652, type: 3}
   patternInterval: 8
   patternFirstDelay: 3
   summonDefinition: {fileID: 0}
@@ -52,10 +54,36 @@ MonoBehaviour:
   ringRange: 14
   ringRadius: 0.2
   ringColor: {r: 0.2, g: 0.75, b: 0.647, a: 1}
+  ringLook: {fileID: 0}
+  ringWindupVfx: {fileID: 0}
+  ringFireVfx: {fileID: 0}
+  strikeCount: 5
+  strikeSpread: 3
+  strikeRadius: 1.5
+  strikeDamage: 15
+  strikeWarning: 1
+  strikeVfx: {fileID: 0}
+  strikeVfxRadius: 1.5
+  strikeColor: {r: 0.2, g: 0.75, b: 0.647, a: 1}
+  stormCount: 3
+  stormDistance: 5
+  stormRadius: 3
+  stormWarning: 1
+  stormDuration: 8
+  stormTickInterval: 0.5
+  stormTickDamage: 8
+  stormVfx: {fileID: 0}
+  stormVfxRadius: 3
+  stormColor: {r: 0.2, g: 0.75, b: 0.647, a: 1}
+  phases: []
+  phaseFirstDelay: 1
   isBoss: 0
   shape: 0
   color: {r: 0.54509807, g: 0.3529412, b: 0.16862746, a: 1}
   sprite: {fileID: 21300000, guid: 59d380c84d4afee49ad16278f8bf387d, type: 3}
   floats: 0
   deathColor: {r: 0.96862745, g: 0.7607843, b: 0.50980395, a: 1}
+  deathVfx: {fileID: 0}
+  deathShake: 0
+  deathShakeDuration: 0.3
   poolPrewarm: 10
