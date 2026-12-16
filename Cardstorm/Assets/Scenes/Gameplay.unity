@@ -4721,14 +4721,14 @@ MonoBehaviour:
   normalSnapshot: {fileID: 24500006, guid: 83608d2743115444cac04de61cc4ccfe, type: 2}
   snapshotTime: 0.3
   menuTrack: {fileID: 0}
-  lowTrack: {fileID: 0}
-  midTrack: {fileID: 8300000, guid: 60941e43d27ca9a42986d6838c0d8479, type: 3}
-  highTrack: {fileID: 0}
+  battleTrack: {fileID: 8300000, guid: 60941e43d27ca9a42986d6838c0d8479, type: 3}
   bossTrack: {fileID: 8300000, guid: 0b0ff2866770bcd44892fbf6a2874672, type: 3}
-  finalBossTrack: {fileID: 8300000, guid: dc0b66ad2d0f8a041bd820cf3aeaac48, type: 3}
+  finalBossTrack: {fileID: 8300000, guid: 192610a1e29e467da227c76309fef86f, type: 3}
   finalBossId: ojo_tormenta
-  finalPhaseTrack: {fileID: 0}
-  finalPhaseFrom: 2
+  finalBossLayers:
+  - {fileID: 8300000, guid: 9bade8d25a154f9f8b0775d3473350a9, type: 3}
+  - {fileID: 8300000, guid: 59c74b29ab4c4d3ab3ba9fe657e29ba0, type: 3}
+  layerFade: 1
   volume: 1
   crossfade: 2
 --- !u!114 &1003975572
