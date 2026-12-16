@@ -7,8 +7,8 @@ using UnityEngine;
 
 namespace Cardstorm.UI
 {
-    // Panel de estadísticas del personaje. Se abre y se cierra con su botón (Tab o LB) y sale de detrás
-    // de la barra inferior hacia arriba, pegado a la izquierda.
+    // Panel de estadísticas del personaje. Se abre y se cierra con su botón (Tab o LB) y sube desde
+    // debajo de la pantalla, pegado a la izquierda.
     public class StatsPanel : MonoBehaviour
     {
         [SerializeField] PlayerStatsBinder player;
@@ -19,9 +19,8 @@ namespace Cardstorm.UI
         [Tooltip("Primera línea; se copia para las demás.")]
         [SerializeField] StatRowView rowTemplate;
 
-        [Tooltip("Altura del borde superior de la barra inferior: el panel abierto queda justo encima.")]
-        [SerializeField] float barTop = 288f;
-        [SerializeField, Min(0f)] float gap = 8f;
+        [Tooltip("Altura del borde inferior del panel abierto.")]
+        [SerializeField] float openBottom = 24f;
         [Tooltip("Segundos del deslizamiento, en tiempo real.")]
         [SerializeField, Min(0f)] float slideTime = 0.2f;
 
@@ -32,10 +31,10 @@ namespace Cardstorm.UI
 
         public bool IsOpen { get; private set; }
 
-        float ShownY => barTop + gap;
+        float ShownY => openBottom;
 
-        // Cerrado, el borde superior queda a ras de la barra, que lo tapa.
-        float HiddenY => barTop - panel.rect.height;
+        // Cerrado, queda entero por debajo de la pantalla.
+        float HiddenY => -panel.rect.height - openBottom;
 
         void Awake()
         {

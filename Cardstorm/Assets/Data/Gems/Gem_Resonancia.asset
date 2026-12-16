@@ -24,6 +24,8 @@ MonoBehaviour:
     areaMultiplier: 1
     extraPierce: 0
     extraPierceDamage: 0
-    repeatChance: 0.5
+    repeatChance: 0.25
+    healPerHit: 0
+    instantDraw: 0
     overrideTargeting: 0
     targeting: 0

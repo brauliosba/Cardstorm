@@ -5,6 +5,7 @@ namespace Cardstorm.Progression
         Removed,
         NotOffered,          // La tienda de este nivel no ofrece eliminar.
         TooFewActionCards,   // Quedarían menos cartas de acción que el mínimo.
+        LastUtilityCard,     // La ranura K se quedaría sin cartas.
         NotEnoughGold,
     }
 
@@ -32,22 +33,27 @@ namespace Cardstorm.Progression
             RemovedHere = 0;
         }
 
+        // Siempre debe quedar al menos una carta de utilidad para la ranura K.
+        public const int MinUtilityCards = 1;
+
         // Una carta de acción solo se puede quitar si después quedan al menos minActionCards.
-        // Las de poder no cuentan para el mínimo.
-        public bool Allows(bool isAction, int actionCardsInDeck) =>
-            !isAction || actionCardsInDeck > state.Rules.minActionCards;
+        // Las de poder no cuentan para el mínimo. La última de utilidad no se puede quitar.
+        public bool Allows(bool isAction, int actionCardsInDeck, bool isUtility, int utilityCardsInDeck) =>
+            AllowsAction(isAction, actionCardsInDeck) && AllowsUtility(isUtility, utilityCardsInDeck);
 
         // Comprueba todo menos el oro: sirve para atenuar las cartas de la lista.
-        public RemovalResult Check(bool isAction, int actionCardsInDeck)
+        public RemovalResult Check(bool isAction, int actionCardsInDeck, bool isUtility, int utilityCardsInDeck)
         {
             if (!Offered) return RemovalResult.NotOffered;
-            if (!Allows(isAction, actionCardsInDeck)) return RemovalResult.TooFewActionCards;
+            if (!AllowsAction(isAction, actionCardsInDeck)) return RemovalResult.TooFewActionCards;
+            if (!AllowsUtility(isUtility, utilityCardsInDeck)) return RemovalResult.LastUtilityCard;
             return RemovalResult.Removed;
         }
 
-        public RemovalResult TryRemove(string cardId, bool isAction, int actionCardsInDeck, double time)
+        public RemovalResult TryRemove(string cardId, bool isAction, int actionCardsInDeck,
+            bool isUtility, int utilityCardsInDeck, double time)
         {
-            var result = Check(isAction, actionCardsInDeck);
+            var result = Check(isAction, actionCardsInDeck, isUtility, utilityCardsInDeck);
             if (result != RemovalResult.Removed) return result;
 
             int price = Price;
@@ -59,5 +65,11 @@ namespace Cardstorm.Progression
             RunEvents.RaiseGoldSpent(time, price, SpendReason.Remove);
             return RemovalResult.Removed;
         }
+
+        bool AllowsAction(bool isAction, int actionCardsInDeck) =>
+            !isAction || actionCardsInDeck > state.Rules.minActionCards;
+
+        static bool AllowsUtility(bool isUtility, int utilityCardsInDeck) =>
+            !isUtility || utilityCardsInDeck > MinUtilityCards;
     }
 }

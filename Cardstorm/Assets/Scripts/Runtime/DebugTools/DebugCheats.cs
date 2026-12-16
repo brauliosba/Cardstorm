@@ -264,17 +264,17 @@ namespace Cardstorm.DebugTools
         // Mayús+F7: una copia de cada carta de prueba al mazo de robo.
         void AddDebugCards()
         {
-            if (cards == null || cards.Cycle == null || debugCards == null) return;
+            if (cards == null || cards.Deck == null || debugCards == null) return;
             int added = 0;
             foreach (var card in debugCards)
             {
                 if (card == null) continue;
                 var instance = new CardInstance(card);
                 if (instance.Accepts(debugGem)) instance.SetGem(debugGem);
-                cards.Cycle.Add(instance);
+                cards.Deck.Add(instance);
                 added++;
             }
-            Debug.Log($"[DebugCheats] {added} cartas añadidas al mazo · mazo {cards.Cycle.DrawCount}");
+            Debug.Log($"[DebugCheats] {added} cartas añadidas al mazo · mazo {cards.Deck.Main.DrawCount}");
         }
 
         // F8: la experiencia justa para subir un nivel, pasando por la recogida normal (abre la tienda).

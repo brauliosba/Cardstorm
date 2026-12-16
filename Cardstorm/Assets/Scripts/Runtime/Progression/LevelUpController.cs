@@ -46,6 +46,7 @@ namespace Cardstorm.Progression
         readonly int[] compatible = new int[GemOffer<GemDefinition>.SlotCount];
         int entryCount;
         int actionCards;
+        int utilityCards;
         GemDefinition pickedGem;
         Phase phase;
         float previousTimeScale = 1f;
@@ -322,7 +323,7 @@ namespace Cardstorm.Progression
                 return;
             }
 
-            cards.Cycle.Add(new CardInstance(card));
+            cards.Deck.Add(new CardInstance(card));
             // Comprar cierra la vuelta a la elección: no se puede comprar y además poner una gema.
             spentInShop = true;
             shop.SetBackAvailable(false);
@@ -436,7 +437,7 @@ namespace Cardstorm.Progression
         // Copias del mazo que admiten cada gema ofrecida.
         void CountCompatible()
         {
-            cards.Cycle.CopyCards(deckBuffer);
+            cards.Deck.CopyCards(deckBuffer);
             for (int i = 0; i < compatible.Length; i++)
             {
                 var gem = gemOffer.Slot(i);
@@ -463,7 +464,8 @@ namespace Cardstorm.Progression
         void ShowRemoval()
         {
             BuildEntries(null);
-            removalScreen.Show(entries, entryCount, removal.Price, removal.State.Gold, removal.State.Rules.minActionCards);
+            removalScreen.Show(entries, entryCount, removal.Price, removal.State.Gold, removal.State.Rules.minActionCards,
+                LastUtilityBlocked());
         }
 
         void OnRemoveEntry(int index)
@@ -471,7 +473,8 @@ namespace Cardstorm.Progression
             if (!IsOpen || phase != Phase.Removal || index < 0 || index >= entryCount) return;
 
             var entry = entries[index];
-            var result = removal.TryRemove(entry.Card.id, IsAction(entry.Card), actionCards, Now);
+            var result = removal.TryRemove(entry.Card.id, IsAction(entry.Card), actionCards,
+                entry.Instance.IsUtility, utilityCards, Now);
             if (result != RemovalResult.Removed)
             {
                 removalScreen.EntryFailed(index);
@@ -479,7 +482,7 @@ namespace Cardstorm.Progression
             }
 
             // La lista sigue abierta para quitar más, con el precio nuevo; Continuar termina el nivel.
-            cards.Cycle.Remove(entry.Instance);
+            cards.Deck.Remove(entry.Instance);
             ShowRemoval();
         }
 
@@ -496,14 +499,16 @@ namespace Cardstorm.Progression
         // (atenuadas).
         void BuildEntries(GemDefinition gem)
         {
-            cards.Cycle.CopyCards(deckBuffer);
+            cards.Deck.CopyCards(deckBuffer);
             entryCount = 0;
             actionCards = 0;
+            utilityCards = 0;
 
             foreach (var instance in deckBuffer)
             {
                 var card = instance.Definition;
                 if (IsAction(card)) actionCards++;
+                if (instance.IsUtility) utilityCards++;
                 if (gem != null && !instance.Accepts(gem) && instance.Gem != gem) continue;
 
                 int found = -1;
@@ -530,7 +535,7 @@ namespace Cardstorm.Progression
                 var entry = entries[i];
                 if (gem == null)
                 {
-                    entry.Allowed = removal.Allows(IsAction(entry.Card), actionCards);
+                    entry.Allowed = removal.Allows(IsAction(entry.Card), actionCards, entry.Instance.IsUtility, utilityCards);
                     continue;
                 }
                 entry.Allowed = entry.Instance.Accepts(gem);
@@ -541,6 +546,15 @@ namespace Cardstorm.Progression
         }
 
         static bool IsAction(CardDefinition card) => card.type != CardType.Power;
+
+        // Hay alguna carta de utilidad atenuada porque es la última.
+        bool LastUtilityBlocked()
+        {
+            if (utilityCards > CardRemoval.MinUtilityCards) return false;
+            for (int i = 0; i < entryCount; i++)
+                if (entries[i].Instance.IsUtility) return true;
+            return false;
+        }
 
         // Acción antes que poder, por nombre y, con el mismo nombre, sin gema primero.
         sealed class EntryOrder : IComparer<RemovalEntry>

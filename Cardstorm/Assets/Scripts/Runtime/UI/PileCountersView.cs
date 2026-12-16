@@ -44,9 +44,10 @@ namespace Cardstorm.UI
 
         void LateUpdate()
         {
-            if (cards == null || cards.Cycle == null) return;
+            if (cards == null || cards.Deck == null) return;
 
-            var cycle = cards.Cycle;
+            // Los contadores son del mazo principal; la K tiene su propio ciclo.
+            var cycle = cards.Deck.Main;
             if (cycle.DrawCount != shownDeck)
             {
                 shownDeck = cycle.DrawCount;

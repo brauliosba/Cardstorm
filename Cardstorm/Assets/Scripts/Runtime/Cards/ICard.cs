@@ -9,5 +9,8 @@ namespace Cardstorm.Cards
 
         // La ranura que deja al jugarse roba sin esperar.
         bool InstantDraw { get; }
+
+        // Defensa y movilidad: van a la ranura K.
+        bool IsUtility { get; }
     }
 }

@@ -240,10 +240,10 @@ namespace Cardstorm.Telemetry
         List<string> FinalDeck()
         {
             var deck = new List<string>(exhausted);
-            var cycle = cards != null ? cards.Cycle : null;
-            if (cycle != null)
+            var split = cards != null ? cards.Deck : null;
+            if (split != null)
             {
-                cycle.CopyCards(deckBuffer);
+                split.CopyCards(deckBuffer);
                 foreach (var card in deckBuffer)
                     deck.Add(RunTelemetry.DeckEntry(card.Definition.id, card.Gem != null ? card.Gem.id : null));
             }

@@ -124,7 +124,7 @@ namespace Cardstorm.Progression
             if (!IsOpen || slot < 0 || slot >= offered.Count) return;
 
             var card = offered[slot];
-            cards.Cycle.Add(new CardInstance(card));
+            cards.Deck.Add(new CardInstance(card));
             RunEvents.RaiseRareCardTaken(Now, card.id);
             Close();
         }

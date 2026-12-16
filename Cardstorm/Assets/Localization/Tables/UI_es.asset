@@ -402,6 +402,10 @@ MonoBehaviour:
     m_Localized: Intercambiada con {0}
     m_Metadata:
       m_Items: []
+  - m_Id: 10924808567918592
+    m_Localized: Debe quedar al menos una carta de utilidad
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

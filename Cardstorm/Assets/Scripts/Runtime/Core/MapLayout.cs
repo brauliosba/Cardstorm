@@ -50,6 +50,7 @@ namespace Cardstorm.Core
         {
             var random = new System.Random(s.Seed);
             var result = new List<Obstacle>(s.Count);
+            var cells = new List<Vector2Int>();
 
             for (int attempt = 0; attempt < s.MaxAttempts && result.Count < s.Count; attempt++)
             {
@@ -69,6 +70,7 @@ namespace Cardstorm.Core
                 candidate.Position = new Vector2(
                     Mathf.Lerp(s.Bounds.xMin + r, s.Bounds.xMax - r, (float)random.NextDouble()),
                     Mathf.Lerp(s.Bounds.yMin + r, s.Bounds.yMax - r, (float)random.NextDouble()));
+                SnapToBorder(ref candidate, s, cells);
 
                 if (candidate.Position.magnitude - r < s.CenterClearance)
                     continue;
@@ -89,6 +91,15 @@ namespace Cardstorm.Core
             if (result.Count < s.Count)
                 Debug.LogWarning($"[MapLayout] Solo caben {result.Count} de {s.Count} obstáculos con estas reglas.");
             return result;
+        }
+
+        // Si queda una rendija con el borde, pega el obstáculo a él. Se mide en celdas.
+        static void SnapToBorder(ref Obstacle o, Settings s, List<Vector2Int> cells)
+        {
+            GetCells(o, cells);
+            var area = new RectInt(Mathf.RoundToInt(s.Bounds.xMin), Mathf.RoundToInt(s.Bounds.yMin),
+                Mathf.RoundToInt(s.Bounds.width), Mathf.RoundToInt(s.Bounds.height));
+            o.Position += MapGaps.BorderShift(cells, area, Mathf.RoundToInt(s.MinGap));
         }
 
         // Celdas de la rejilla de 1 unidad que ocupa el obstáculo; la celda (x, y) cubre [x, x + 1] × [y, y + 1].

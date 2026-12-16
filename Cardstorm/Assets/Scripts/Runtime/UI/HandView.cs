@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Cardstorm.UI
 {
-    // La mano en fila. Las ranuras van de izquierda a derecha en el orden de los botones: arriba, izquierda, derecha, abajo.
+    // La mano en cruz, como los botones: arriba, izquierda, derecha y abajo (la K, de utilidad).
     public class HandView : MonoBehaviour
     {
         [SerializeField] PlayerCards cards;
@@ -44,13 +44,13 @@ namespace Cardstorm.UI
 
         void LateUpdate()
         {
-            if (cards == null || cards.Cycle == null) return;
+            if (cards == null || cards.Deck == null) return;
 
-            var cycle = cards.Cycle;
+            var deck = cards.Deck;
             bool info = input != null && input.CardInfoHeld;
-            int count = Mathf.Min(slots.Length, cycle.HandSize);
+            int count = Mathf.Min(slots.Length, HandSlots.Count);
             for (int i = 0; i < count; i++)
-                slots[i].Refresh(cycle, cards.Energy, i, info);
+                slots[i].Refresh(deck.CycleFor(i), cards.Energy, HandSlots.Local(i), info);
         }
 
         void OnCardPlayed(int slot, CardInstance _)

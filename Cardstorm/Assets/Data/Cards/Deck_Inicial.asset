@@ -19,3 +19,5 @@ MonoBehaviour:
     copies: 2
   - card: {fileID: 11400000, guid: dfc502698038ab649bff302e108adbc0, type: 2}
     copies: 1
+  - card: {fileID: 11400000, guid: d5f68f1061df6494a97c0e1dc5befa13, type: 2}
+    copies: 1

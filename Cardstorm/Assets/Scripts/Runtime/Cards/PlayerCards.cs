@@ -13,8 +13,6 @@ namespace Cardstorm.Cards
         [SerializeField] GameClock clock;
 
         [Header("Mano")]
-        [SerializeField, Min(1)] int handSize = 4;
-
         [Tooltip("Segundos desde que la carta entra en la ranura hasta que se puede jugar.")]
         [SerializeField, Min(0f)] float drawTime = 0.5f;
 
@@ -37,7 +35,7 @@ namespace Cardstorm.Cards
         PlayerHealth health;
 
         public Energy Energy { get; private set; }
-        public CardCycle<CardInstance> Cycle { get; private set; }
+        public SplitDeck<CardInstance> Deck { get; private set; }
         public int CardsPlayed { get; private set; }
 
         public event Action<int, CardInstance> CardPlayed;
@@ -57,8 +55,8 @@ namespace Cardstorm.Cards
 
             int actualSeed = seed != 0 ? seed : Environment.TickCount;
             Energy = new Energy(maxEnergy, energyRegen, startingEnergy);
-            Cycle = new CardCycle<CardInstance>(
-                startingDeck != null ? startingDeck.Build() : new(), handSize, drawTime, reshuffleTime, actualSeed);
+            Deck = new SplitDeck<CardInstance>(
+                startingDeck != null ? startingDeck.Build() : new(), drawTime, reshuffleTime, actualSeed);
         }
 
         void OnEnable() => input.CardPressed += OnCardPressed;
@@ -71,14 +69,14 @@ namespace Cardstorm.Cards
 
             float dt = Time.deltaTime;
             Energy.Tick(dt);
-            Cycle.Tick(dt);
+            Deck.Tick(dt);
         }
 
         void OnCardPressed(int slot)
         {
-            if (!CanAct || slot < 0 || slot >= Cycle.HandSize) return;
+            if (!CanAct || slot < 0 || slot >= HandSlots.Count) return;
 
-            var result = Cycle.TryPlay(slot, Energy, out var card);
+            var result = Deck.TryPlay(slot, Energy, out var card);
             if (result != PlayResult.Played)
             {
                 PlayFailed?.Invoke(slot, result);

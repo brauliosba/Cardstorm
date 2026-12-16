@@ -24,6 +24,7 @@ namespace Cardstorm.Localization
 
         public const string RemovalPrice = "ui.removal.price";
         public const string RemovalMinAction = "ui.removal.min_action";
+        public const string RemovalLastUtility = "ui.removal.last_utility";
         public const string RemovalReplaces = "ui.removal.replaces";
 
         public const string GemPick = "ui.gem.pick_gem";

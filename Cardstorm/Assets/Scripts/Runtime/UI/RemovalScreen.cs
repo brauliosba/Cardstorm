@@ -50,20 +50,26 @@ namespace Cardstorm.UI
 
         // Al repintar con la pantalla abierta (después de quitar una carta), se conserva la selección si
         // sigue disponible.
-        public void Show(IReadOnlyList<RemovalEntry> entries, int count, int price, int gold, int minActionCards)
+        public void Show(IReadOnlyList<RemovalEntry> entries, int count, int price, int gold, int minActionCards,
+            bool lastUtilityBlocked)
         {
             list.Show(entries, count);
 
-            bool anyBlocked = false;
-            for (int i = 0; i < count; i++) anyBlocked |= !entries[i].Allowed;
+            // Las de utilidad atenuadas por ser la última ya tienen su propio aviso.
+            bool actionBlocked = false;
+            for (int i = 0; i < count; i++)
+                actionBlocked |= !entries[i].Allowed && !(lastUtilityBlocked && entries[i].Instance.IsUtility);
 
             priceText.SetText(L10n.Get(L10nKeys.RemovalPrice), price);
             priceText.color = gold >= price ? priceColor : HudColors.NotEnough;
             goldText.SetText("{0}", gold);
             if (noteText != null)
             {
-                noteText.gameObject.SetActive(anyBlocked);
-                noteText.SetText(L10n.Get(L10nKeys.RemovalMinAction), minActionCards);
+                noteText.gameObject.SetActive(actionBlocked || lastUtilityBlocked);
+                string note = actionBlocked && lastUtilityBlocked
+                    ? L10n.Get(L10nKeys.RemovalMinAction) + "\n" + L10n.Get(L10nKeys.RemovalLastUtility)
+                    : L10n.Get(actionBlocked ? L10nKeys.RemovalMinAction : L10nKeys.RemovalLastUtility);
+                noteText.SetText(note, minActionCards);
             }
 
             if (!IsVisible) Open(lockInput: false);

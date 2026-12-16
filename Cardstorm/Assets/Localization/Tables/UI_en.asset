@@ -402,6 +402,10 @@ MonoBehaviour:
     m_Localized: Swapped with {0}
     m_Metadata:
       m_Items: []
+  - m_Id: 10924808567918592
+    m_Localized: At least one utility card must remain
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -65,7 +65,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332298
-    m_Localized: 'Explosion on the densest group of enemies: 12 damage in a 2 u radius.'
+    m_Localized: 'Explosion on the densest group of enemies: 10 damage in a 1,5 u
+      radius.'
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332299
@@ -240,7 +241,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332342
-    m_Localized: 50% chance to cast twice.
+    m_Localized: 25% chance to cast twice.
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332343

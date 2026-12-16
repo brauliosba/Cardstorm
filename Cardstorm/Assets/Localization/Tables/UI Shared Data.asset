@@ -339,6 +339,10 @@ MonoBehaviour:
     m_Key: ui.rarity.rare
     m_Metadata:
       m_Items: []
+  - m_Id: 10924808567918592
+    m_Key: ui.removal.last_utility
+    m_Metadata:
+      m_Items: []
   - m_Id: 2642271932460
     m_Key: ui.stat.max_health
     m_Metadata:

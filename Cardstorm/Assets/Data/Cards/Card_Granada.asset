@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Cardstorm.Runtime::Cardstorm.Cards.CardDefinition
   id: granada
   displayName: Granada
-  description: "Explosi\xF3n en el grupo de enemigos m\xE1s denso: 12 de da\xF1o
-    en un radio de 2 u."
+  description: "Explosi\xF3n en el grupo de enemigos m\xE1s denso: 10 de da\xF1o
+    en un radio de 1,5 u."
   icon: {fileID: 21300000, guid: 7ca2b4650368bc44399a8232acf4b8de, type: 3}
   type: 0
   rarity: 1
@@ -34,10 +34,13 @@ MonoBehaviour:
       type: {class: AreaEffect, ns: Cardstorm.Cards.Effects, asm: Cardstorm.Runtime}
       data:
         center: 0
-        damage: 12
-        radius: 2
+        damage: 10
+        radius: 1.5
         delay: 0
         slowFactor: 1
         slowDuration: 0
         vfx: {fileID: 876539390674624426, guid: 6e5e6e6dc0502bdf558462c05f3de056, type: 3}
-        vfxRadius: 2
+        vfxRadius: 1.5
+        fallVfx: {fileID: 0}
+        shake: 0
+        shakeDuration: 0.25

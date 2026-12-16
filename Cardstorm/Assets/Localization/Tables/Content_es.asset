@@ -67,8 +67,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332298
-    m_Localized: "Explosi\xF3n en el grupo de enemigos m\xE1s denso: 12 de da\xF1o
-      en un radio de 2 u."
+    m_Localized: "Explosi\xF3n en el grupo de enemigos m\xE1s denso: 10 de da\xF1o
+      en un radio de 1,5 u."
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332299
@@ -244,7 +244,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332342
-    m_Localized: 50 % de probabilidad de lanzarse dos veces.
+    m_Localized: 25 % de probabilidad de lanzarse dos veces.
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332343
