@@ -24,7 +24,8 @@ namespace Cardstorm.Progression
         // Cartas eliminadas en la tienda actual.
         public int RemovedHere { get; private set; }
 
-        public int Price => Pricing.RemovalPrice(state.Rules, state.Removals);
+        // Las gratis del árbol van primero en cada tienda, pero cuentan para el precio de las siguientes.
+        public int Price => RemovedHere < state.Perks.FreeRemovals ? 0 : Pricing.RemovalPrice(state.Rules, state.Removals);
 
         public void Open(int level, bool offered)
         {
@@ -62,7 +63,7 @@ namespace Cardstorm.Progression
             RemovedHere++;
             state.RegisterRemoval();
             RunEvents.RaiseCardRemoved(time, cardId, price);
-            RunEvents.RaiseGoldSpent(time, price, SpendReason.Remove);
+            if (price > 0) RunEvents.RaiseGoldSpent(time, price, SpendReason.Remove);
             return RemovalResult.Removed;
         }
 

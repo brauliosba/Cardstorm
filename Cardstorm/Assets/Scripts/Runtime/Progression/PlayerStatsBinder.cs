@@ -10,6 +10,8 @@ namespace Cardstorm.Progression
     public class PlayerStatsBinder : MonoBehaviour
     {
         [SerializeField] ProgressionConfig config;
+        [Tooltip("Opcional: sin árbol, la partida empieza sin mejoras permanentes.")]
+        [SerializeField] MetaTreeDefinition tree;
 
         CardCaster caster;
         PlayerCards cards;
@@ -17,6 +19,9 @@ namespace Cardstorm.Progression
         PlayerMovement movement;
 
         public PlayerStats Stats { get; private set; }
+
+        // Ventajas del árbol para esta partida.
+        public MetaPerks Perks { get; private set; } = MetaPerks.None;
 
         void Awake()
         {
@@ -27,6 +32,13 @@ namespace Cardstorm.Progression
 
             if (config == null) Debug.LogError("PlayerStatsBinder no tiene ProgressionConfig.", this);
             Stats = new PlayerStats(config != null ? config.rules : new ProgressionRules());
+
+            if (tree != null)
+            {
+                var meta = tree.Build();
+                meta.ApplyStats(SaveStore.Data, Stats);
+                Perks = meta.Perks(SaveStore.Data);
+            }
         }
 
         // En Start porque PlayerCards crea la energía en su Awake.
@@ -39,6 +51,9 @@ namespace Cardstorm.Progression
 
             Stats.Changed += OnStatChanged;
             ApplyAll();
+            // Empieza con la vida llena aunque el árbol haya subido el máximo.
+            health.Heal(health.MaxHealth);
+            health.Revives = Perks.Revives;
         }
 
         void OnDestroy()

@@ -9,6 +9,6 @@ namespace Cardstorm.UI
 
         void OnDisable() => RunEvents.RunWon -= OnRunWon;
 
-        void OnRunWon(double time, int level) => Show(time, level);
+        void OnRunWon(double time, int level) => Show(SummaryFor(true));
     }
 }

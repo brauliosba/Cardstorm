@@ -58,3 +58,7 @@ MonoBehaviour:
     - stat: 8
       baseValue: 1
       max: 1.2
+    currency:
+      bossBonus: 50
+      secondsPerCoin: 10
+      maxSeconds: 1200

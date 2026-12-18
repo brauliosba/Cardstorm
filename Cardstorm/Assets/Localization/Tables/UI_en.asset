@@ -406,6 +406,174 @@ MonoBehaviour:
     m_Localized: At least one utility card must remain
     m_Metadata:
       m_Items: []
+  - m_Id: 10944034884161536
+    m_Localized: Runestones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550144
+    m_Localized: 'Enemies defeated: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550145
+    m_Localized: '{0}: +{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550146
+    m_Localized: 'Total: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550147
+    m_Localized: Final deck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550148
+    m_Localized: 'Defeated by: {0} ({1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550149
+    m_Localized: contact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550150
+    m_Localized: projectile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898510323712
+    m_Localized: Unlocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072448
+    m_Localized: Level {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072449
+    m_Localized: Maxed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072450
+    m_Localized: 'Requires: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072451
+    m_Localized: 'Cost: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072452
+    m_Localized: Progress erased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072453
+    m_Localized: Awakening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072454
+    m_Localized: +5 max health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072455
+    m_Localized: Toughness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072456
+    m_Localized: +10 max health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072457
+    m_Localized: Recovery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072458
+    m_Localized: +0.1 health per second
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072459
+    m_Localized: Agility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072460
+    m_Localized: +5% move speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072461
+    m_Localized: Second chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072462
+    m_Localized: Revive at half health. Each level, one more time per run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072463
+    m_Localized: Edge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072464
+    m_Localized: +4% damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072465
+    m_Localized: Reserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072466
+    m_Localized: +1 max energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072467
+    m_Localized: Flow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072468
+    m_Localized: +4% energy regen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072469
+    m_Localized: Gemcutter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072470
+    m_Localized: Each level, one more free gem refresh per level-up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072471
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072472
+    m_Localized: +15% pickup radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266752
+    m_Localized: Full purse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266753
+    m_Localized: +5% gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266754
+    m_Localized: Wisdom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266755
+    m_Localized: +5% experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266756
+    m_Localized: Merchant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266757
+    m_Localized: Each level, one more free refresh per shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266758
+    m_Localized: Purge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266759
+    m_Localized: Each level, one more free removal per shop
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

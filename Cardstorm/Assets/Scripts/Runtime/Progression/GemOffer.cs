@@ -27,7 +27,15 @@ namespace Cardstorm.Progression
         // Veces que se han refrescado las gemas de este nivel; vuelve a 0 al abrir el siguiente.
         public int Refreshes { get; private set; }
 
-        public int RefreshPrice => Pricing.GemRefreshPrice(state.Rules, Level, Refreshes + 1);
+        // Los gratis del árbol van primero; después se paga desde el primer paso.
+        public int RefreshPrice
+        {
+            get
+            {
+                int free = state.Perks.FreeGemRefreshes;
+                return Refreshes < free ? 0 : Pricing.GemRefreshPrice(state.Rules, Level, Refreshes + 1 - free);
+            }
+        }
 
         // null si la ranura queda vacía (no había gemas suficientes).
         public TGem Slot(int index) => index >= 0 && index < slots.Length ? slots[index] : null;
@@ -49,7 +57,7 @@ namespace Cardstorm.Progression
             Roll(time);
 
             RunEvents.RaiseGemsRefreshed(time, price);
-            RunEvents.RaiseGoldSpent(time, price, SpendReason.GemRefresh);
+            if (price > 0) RunEvents.RaiseGoldSpent(time, price, SpendReason.GemRefresh);
             return true;
         }
 

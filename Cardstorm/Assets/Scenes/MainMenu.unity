@@ -191,14 +191,12 @@ MonoBehaviour:
   normalSnapshot: {fileID: 24500006, guid: 83608d2743115444cac04de61cc4ccfe, type: 2}
   snapshotTime: 0.3
   menuTrack: {fileID: 8300000, guid: fb27711a30d44234cb742e276a1743bd, type: 3}
-  lowTrack: {fileID: 0}
-  midTrack: {fileID: 0}
-  highTrack: {fileID: 0}
+  battleTrack: {fileID: 0}
   bossTrack: {fileID: 0}
   finalBossTrack: {fileID: 0}
   finalBossId: ojo_tormenta
-  finalPhaseTrack: {fileID: 0}
-  finalPhaseFrom: 2
+  finalBossLayers: []
+  layerFade: 1
   volume: 1
   crossfade: 2
 --- !u!114 &381588838
@@ -543,6 +541,22 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2745011042875324224, guid: 9da5d7a109b00bb4ba079de7460d0132, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761403443588099645, guid: 9da5d7a109b00bb4ba079de7460d0132, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761403443588099645, guid: 9da5d7a109b00bb4ba079de7460d0132, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761403443588099645, guid: 9da5d7a109b00bb4ba079de7460d0132, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761403443588099645, guid: 9da5d7a109b00bb4ba079de7460d0132, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}

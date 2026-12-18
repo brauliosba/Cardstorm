@@ -14,9 +14,11 @@ namespace Cardstorm.UI
         [SerializeField] Button quitButton;
 
         [Header("Opcionales")]
-        [Tooltip("Se ve pero no se puede pulsar.")]
+        [Tooltip("Solo se puede pulsar si hay pantalla de desbloqueos.")]
         [SerializeField] Button unlocksButton;
+        [Tooltip("Aviso antiguo bajo Desbloqueos: se oculta.")]
         [SerializeField] TMP_Text comingSoonText;
+        [SerializeField] UnlocksScreen unlocks;
         [SerializeField] Button optionsButton;
         [SerializeField] OptionsScreen options;
         [Tooltip("Código de jugador, solo para leerlo.")]
@@ -27,10 +29,16 @@ namespace Cardstorm.UI
         {
             base.Awake();
             if (options == null) options = FindFirstObjectByType<OptionsScreen>(FindObjectsInactive.Include);
+            if (unlocks == null) unlocks = FindFirstObjectByType<UnlocksScreen>(FindObjectsInactive.Include);
             if (playButton != null) playButton.onClick.AddListener(Play);
             if (quitButton != null) quitButton.onClick.AddListener(Quit);
             if (optionsButton != null) optionsButton.onClick.AddListener(OpenOptions);
-            if (unlocksButton != null) unlocksButton.interactable = false;
+            if (unlocksButton != null)
+            {
+                unlocksButton.interactable = unlocks != null;
+                unlocksButton.onClick.AddListener(OpenUnlocks);
+            }
+            if (comingSoonText != null) comingSoonText.gameObject.SetActive(false);
             L10n.Changed += ShowTexts;
         }
 
@@ -41,6 +49,7 @@ namespace Cardstorm.UI
             if (playButton != null) playButton.onClick.RemoveListener(Play);
             if (quitButton != null) quitButton.onClick.RemoveListener(Quit);
             if (optionsButton != null) optionsButton.onClick.RemoveListener(OpenOptions);
+            if (unlocksButton != null) unlocksButton.onClick.RemoveListener(OpenUnlocks);
         }
 
         void Start()
@@ -53,7 +62,6 @@ namespace Cardstorm.UI
 
         void ShowTexts()
         {
-            if (comingSoonText != null) comingSoonText.text = L10n.Get(L10nKeys.MenuComingSoon);
             if (versionText != null) versionText.text = L10n.Format(L10nKeys.MenuVersion, Application.version);
             TelemetryUi.ShowCode(codeText, PlayerCodeStore.GetOrCreate());
         }
@@ -69,6 +77,13 @@ namespace Cardstorm.UI
             if (!AcceptsInput || options == null) return;
             SetSuspended(true);
             options.Show(() => SetSuspended(false));
+        }
+
+        void OpenUnlocks()
+        {
+            if (!AcceptsInput || unlocks == null) return;
+            SetSuspended(true);
+            unlocks.Show(() => SetSuspended(false));
         }
 
         void Quit()

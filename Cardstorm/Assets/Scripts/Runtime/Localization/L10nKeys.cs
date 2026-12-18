@@ -37,15 +37,29 @@ namespace Cardstorm.Localization
 
         public const string EndTime = "ui.end.time";
         public const string EndHint = "ui.end.hint";
+        public const string EndKills = "ui.end.kills";
+        public const string EndCurrency = "ui.end.currency";
+        public const string EndCurrencyTotal = "ui.end.currency_total";
+        public const string EndDeck = "ui.end.deck";
+        public const string EndKiller = "ui.end.killer";
+        public const string EndHitContact = "ui.end.hit.contact";
+        public const string EndHitProjectile = "ui.end.hit.projectile";
+        public const string CurrencyName = "ui.currency.name";
         public const string PauseHint = "ui.pause.hint";
 
         public const string MenuPlay = "ui.menu.play";
         public const string MenuUnlocks = "ui.menu.unlocks";
-        public const string MenuComingSoon = "ui.menu.coming_soon";
         public const string MenuOptions = "ui.menu.options";
         public const string MenuQuit = "ui.menu.quit";
         public const string MenuMainMenu = "ui.menu.main_menu";
         public const string MenuVersion = "ui.menu.version";
+
+        public const string UnlocksTitle = "ui.unlocks.title";
+        public const string UnlocksLevel = "ui.unlocks.level";
+        public const string UnlocksMaxed = "ui.unlocks.maxed";
+        public const string UnlocksLocked = "ui.unlocks.locked";
+        public const string UnlocksCost = "ui.unlocks.cost";
+        public const string UnlocksResetDone = "ui.unlocks.reset_done";
 
         public const string OptionsTitle = "ui.options.title";
         public const string OptionsMusic = "ui.options.music";
@@ -89,6 +103,8 @@ namespace Cardstorm.Localization
         public static string GemName(string id) => $"gem.{id}.name";
         public static string GemDescription(string id) => $"gem.{id}.description";
         public static string EnemyName(string id) => $"enemy.{id}.name";
+        public static string MetaName(string id) => $"meta.{id}.name";
+        public static string MetaDescription(string id) => $"meta.{id}.desc";
 
         public static string Type(CardType type) => type switch
         {

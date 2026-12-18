@@ -406,6 +406,175 @@ MonoBehaviour:
     m_Localized: Debe quedar al menos una carta de utilidad
     m_Metadata:
       m_Items: []
+  - m_Id: 10944034884161536
+    m_Localized: "Piedras r\xFAnicas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550144
+    m_Localized: 'Enemigos derrotados: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550145
+    m_Localized: '{0}: +{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550146
+    m_Localized: 'Total: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550147
+    m_Localized: Mazo final
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550148
+    m_Localized: "Te derrot\xF3: {0} ({1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550149
+    m_Localized: contacto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550150
+    m_Localized: proyectil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898510323712
+    m_Localized: Desbloqueos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072448
+    m_Localized: Nivel {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072449
+    m_Localized: Completo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072450
+    m_Localized: 'Requiere: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072451
+    m_Localized: 'Coste: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072452
+    m_Localized: Progreso borrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072453
+    m_Localized: Despertar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072454
+    m_Localized: "+5 vida m\xE1xima"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072455
+    m_Localized: Robustez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072456
+    m_Localized: "+10 vida m\xE1xima"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072457
+    m_Localized: "Recuperaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072458
+    m_Localized: +0,1 vida por segundo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072459
+    m_Localized: Agilidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072460
+    m_Localized: +5 % velocidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072461
+    m_Localized: Segunda oportunidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072462
+    m_Localized: "Revives con la mitad de la vida. Cada nivel, una vez m\xE1s por
+      partida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072463
+    m_Localized: Filo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072464
+    m_Localized: "+4 % da\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072465
+    m_Localized: Reserva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072466
+    m_Localized: "+1 energ\xEDa m\xE1xima"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072467
+    m_Localized: Flujo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072468
+    m_Localized: "+4 % regeneraci\xF3n de energ\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072469
+    m_Localized: "Gem\xF3logo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072470
+    m_Localized: "Cada nivel, un refresco de gemas gratis m\xE1s al subir de nivel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072471
+    m_Localized: "Im\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072472
+    m_Localized: +15 % radio de recogida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266752
+    m_Localized: Bolsa llena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266753
+    m_Localized: +5 % oro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266754
+    m_Localized: "Sabidur\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266755
+    m_Localized: +5 % experiencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266756
+    m_Localized: Mercader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266757
+    m_Localized: "Cada nivel, un refresco gratis m\xE1s en cada tienda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266758
+    m_Localized: Purga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266759
+    m_Localized: "Cada nivel, una eliminaci\xF3n gratis m\xE1s en cada tienda"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

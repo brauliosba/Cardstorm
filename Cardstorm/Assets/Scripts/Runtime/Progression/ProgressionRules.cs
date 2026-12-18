@@ -81,6 +81,9 @@ namespace Cardstorm.Progression
         [Header("Estadísticas del personaje")]
         public StatRule[] stats = StatRule.Defaults();
 
+        [Header("Piedras rúnicas")]
+        public CurrencyRules currency = new();
+
         public int RarityPrice(CardRarity rarity) => rarity switch
         {
             CardRarity.Uncommon => uncommonPrice,

@@ -20,7 +20,7 @@ namespace Cardstorm.UI
     }
 
     // Líneas de una lista del mazo. La primera hace de plantilla y se copia para las demás; se reutilizan
-    // entre pantallas.
+    // entre pantallas. Sin pressed, las líneas no se pueden pulsar ni seleccionar.
     public class DeckList
     {
         readonly RemovalEntryView template;
@@ -75,7 +75,8 @@ namespace Cardstorm.UI
         {
             int index = views.Count;
             views.Add(view);
-            view.Button.onClick.AddListener(() => pressed(index));
+            if (pressed != null) view.Button.onClick.AddListener(() => pressed(index));
+            else view.Button.enabled = false;
         }
     }
 }

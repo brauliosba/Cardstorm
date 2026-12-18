@@ -20,6 +20,12 @@ namespace Cardstorm.Player
 
         [SerializeField] SpriteRenderer[] blinkRenderers;
 
+        [Tooltip("Fracción de la vida máxima con la que se revive.")]
+        [SerializeField, Range(0.05f, 1f)] float reviveHealthFraction = 0.5f;
+
+        [Tooltip("Invulnerabilidad tras revivir.")]
+        [SerializeField] float reviveInvulnerability = 2f;
+
         // Margen sobre el radio del collider para detectar el contacto.
         const float ContactMargin = 0.05f;
 
@@ -58,6 +64,9 @@ namespace Cardstorm.Player
             : LastHitSourceId + (LastHitKind == HitKind.Projectile ? ":proyectil" : ":contacto");
         public bool IsDead { get; private set; }
 
+        // Veces que puede revivir en esta partida (árbol de desbloqueos). ResetHealth no las toca.
+        public int Revives { get; set; }
+
         // Truco de depuración (F6)
         public bool GodMode { get; set; }
 
@@ -73,6 +82,7 @@ namespace Cardstorm.Player
 
         public event Action<float> Damaged;
         public event Action Died;
+        public event Action Revived;
         public event Action ShieldGranted;
         public event Action ShieldHit;
         public event Action ShieldBroken;
@@ -152,11 +162,26 @@ namespace Cardstorm.Player
             invulnerableUntil = Time.time + invulnerabilityTime;
             Damaged?.Invoke(amount);
 
+            if (Current <= 0f && Revives > 0)
+            {
+                Revive();
+                return;
+            }
+
             if (Current <= 0f)
             {
                 IsDead = true;
                 Died?.Invoke();
             }
+        }
+
+        void Revive()
+        {
+            Revives--;
+            Current = MaxHealth * reviveHealthFraction;
+            invulnerableUntil = Mathf.Max(invulnerableUntil, Time.time + reviveInvulnerability);
+            shield.Clear();
+            Revived?.Invoke();
         }
 
         // Sin pasar de la vida máxima. No resucita.

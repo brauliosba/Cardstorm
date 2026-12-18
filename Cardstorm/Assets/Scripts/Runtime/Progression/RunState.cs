@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Cardstorm.Progression
 {
-    // Estado de la partida: nivel, experiencia, oro, copias compradas y eliminaciones.
+    // Estado de la partida: nivel, experiencia, oro, copias compradas, eliminaciones y jefes derrotados.
     public class RunState
     {
         // Margen para que 10 × 0,1 de oro cuenten como 1 aunque la suma dé 0,99999.
@@ -26,11 +26,15 @@ namespace Cardstorm.Progression
         public LevelProgression Levels { get; }
         public Random Random { get; }
 
+        // Ventajas del árbol de desbloqueos.
+        public MetaPerks Perks { get; set; } = MetaPerks.None;
+
         public int Level => Levels.Level;
         public int Gold { get; private set; }
         public int GoldEarned { get; private set; }
         public int GoldSpent { get; private set; }
         public int Removals { get; private set; }
+        public int BossesKilled { get; private set; }
 
         // Aplica el multiplicador de experiencia. Devuelve cuántos niveles se han subido.
         public int AddXp(float xp) => Levels.AddXp(xp * Stats.Value(StatType.XpGain));
@@ -67,5 +71,7 @@ namespace Cardstorm.Progression
         }
 
         public void RegisterRemoval() => Removals++;
+
+        public void RegisterBossKill() => BossesKilled++;
     }
 }

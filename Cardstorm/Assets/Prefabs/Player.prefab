@@ -541,6 +541,7 @@ GameObject:
   - component: {fileID: 2664324199609604321}
   - component: {fileID: 3018700684756410107}
   - component: {fileID: 4952090793181966221}
+  - component: {fileID: 5129633243074351339}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -734,6 +735,8 @@ MonoBehaviour:
   invulnerabilityTime: 0.5
   blinkInterval: 0.08
   blinkRenderers: []
+  reviveHealthFraction: 0.5
+  reviveInvulnerability: 2
 --- !u!114 &2664324199609604321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -752,10 +755,12 @@ MonoBehaviour:
   strikes: {fileID: 0}
   flashes: {fileID: 0}
   turrets: {fileID: 0}
+  zones: {fileID: 0}
   vfx: {fileID: 0}
   powerVfx: {fileID: 876539390674624426, guid: 5b1b65d679ade73a7178014ef67ee221, type: 3}
   densityRadius: 2
   repeatFlashRadius: 0.8
+  echoColor: {r: 0.753, g: 0.796, b: 0.863, a: 1}
   run: {fileID: 0}
 --- !u!114 &3018700684756410107
 MonoBehaviour:
@@ -771,7 +776,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Cardstorm.Runtime::Cardstorm.Cards.PlayerCards
   startingDeck: {fileID: 11400000, guid: d372549df370a4b49a377762bb029cb2, type: 2}
   clock: {fileID: 0}
-  handSize: 4
   drawTime: 0.5
   reshuffleTime: 1
   seed: 0
@@ -791,3 +795,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Cardstorm.Runtime::Cardstorm.Progression.PlayerStatsBinder
   config: {fileID: 11400000, guid: 82f5121c4bde5ff40b14a97c69833bb8, type: 2}
+  tree: {fileID: 11400000, guid: 9aa9199dd6cc81c41a88a59e8527f2bd, type: 2}
+--- !u!114 &5129633243074351339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8508988601957066472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e79a778f6401e249811c3f602c04946, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Cardstorm.Runtime::Cardstorm.Player.ReviveFeedback
+  vfx: {fileID: 1402574705509788313, guid: 5aa7eb46d92f4e3288fe45885208cf47, type: 3}
+  sfx: {fileID: 11400000, guid: 52e1b985cc2f43e3907e860f916007f3, type: 2}
+  vfxManager: {fileID: 0}
+  sfxPlayer: {fileID: 0}
+  cameraShake: {fileID: 0}
+  shakeIntensity: 0.3
+  shakeDuration: 0.3

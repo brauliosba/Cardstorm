@@ -4,12 +4,14 @@ namespace Cardstorm.Progression
 {
     // Estadísticas del personaje: base más las mejoras de las cartas de poder, con tope.
     // Los porcentajes se suman sobre la base, no se encadenan.
+    // Las mejoras permanentes del árbol suben el valor y también el tope.
     public class PlayerStats
     {
         readonly float[] baseValues = new float[StatTypes.Count];
         readonly float[] maxValues = new float[StatTypes.Count];
         readonly float[] flat = new float[StatTypes.Count];
         readonly float[] percent = new float[StatTypes.Count];
+        readonly float[] permanent = new float[StatTypes.Count];
 
         public PlayerStats(ProgressionRules rules)
         {
@@ -27,12 +29,12 @@ namespace Cardstorm.Progression
 
         public float Base(StatType stat) => baseValues[(int)stat];
 
-        public float Max(StatType stat) => maxValues[(int)stat];
+        public float Max(StatType stat) => maxValues[(int)stat] + permanent[(int)stat];
 
         public float Value(StatType stat)
         {
             int i = (int)stat;
-            return Math.Min(maxValues[i], baseValues[i] * (1f + percent[i]) + flat[i]);
+            return Math.Min(maxValues[i] + permanent[i], baseValues[i] * (1f + percent[i]) + flat[i] + permanent[i]);
         }
 
         // Valor / base: para los componentes que guardan su propia base (1 si la base es 0).
@@ -54,6 +56,15 @@ namespace Cardstorm.Progression
 
             if (isPercent) percent[(int)stat] += amount;
             else flat[(int)stat] += amount;
+            Changed?.Invoke(stat);
+        }
+
+        // Mejora del árbol de desbloqueos, en unidades: sube el valor y el tope.
+        public void AddPermanent(StatType stat, float amount)
+        {
+            if (amount == 0f) return;
+
+            permanent[(int)stat] += amount;
             Changed?.Invoke(stat);
         }
     }

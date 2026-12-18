@@ -18,6 +18,7 @@ namespace Cardstorm.UI
         public static readonly Color NotEnough = new Color32(0xFF, 0x6B, 0x6B, 0xFF);
         public static readonly Color Xp = new Color32(0x5B, 0x8C, 0xFF, 0xFF);
         public static readonly Color Gold = new Color32(0xFF, 0xD1, 0x26, 0xFF);
+        public static readonly Color Locked = new Color32(0x50, 0x56, 0x5E, 0x99);
 
         public static string TypeName(CardType type) => L10n.TypeName(type);
 

@@ -35,7 +35,15 @@ namespace Cardstorm.Progression
         // Veces que se ha refrescado esta tienda; vuelve a 0 al abrir la siguiente.
         public int Refreshes { get; private set; }
 
-        public int RefreshPrice => Pricing.RefreshPrice(state.Rules, Level, Refreshes + 1);
+        // Los gratis del árbol van primero; después se paga desde el primer paso.
+        public int RefreshPrice
+        {
+            get
+            {
+                int free = state.Perks.FreeShopRefreshes;
+                return Refreshes < free ? 0 : Pricing.RefreshPrice(state.Rules, Level, Refreshes + 1 - free);
+            }
+        }
 
         public ShopSlot<TItem> Slot(int index) => slots[index];
 
@@ -75,7 +83,7 @@ namespace Cardstorm.Progression
             Roll(time);
 
             RunEvents.RaiseShopRefreshed(time, price);
-            RunEvents.RaiseGoldSpent(time, price, SpendReason.Refresh);
+            if (price > 0) RunEvents.RaiseGoldSpent(time, price, SpendReason.Refresh);
             return true;
         }
 

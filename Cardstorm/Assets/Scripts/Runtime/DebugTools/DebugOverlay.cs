@@ -174,6 +174,12 @@ namespace Cardstorm.DebugTools
                 sb.Append("Nv. ").Append(state.Level)
                   .Append(" · XP ").Append(Mathf.FloorToInt(state.Levels.Xp)).Append('/').Append(state.Levels.XpNeeded)
                   .Append(" · Oro ").Append(state.Gold).AppendLine();
+
+                var summary = run.Summary;
+                sb.Append("Piedras: total ").Append(CurrencyStore.Total);
+                if (summary != null) sb.Append(" · cobradas +").Append(summary.CurrencyEarned);
+                else sb.Append(" · partida +").Append(run.CurrencyIfFinishedNow);
+                sb.Append(" · jefes ").Append(state.BossesKilled).AppendLine();
             }
 
             if (pickups != null)

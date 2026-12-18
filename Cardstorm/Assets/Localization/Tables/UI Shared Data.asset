@@ -79,6 +79,10 @@ MonoBehaviour:
     m_Key: ui.common.restart
     m_Metadata:
       m_Items: []
+  - m_Id: 10944034884161536
+    m_Key: ui.currency.name
+    m_Metadata:
+      m_Items: []
   - m_Id: 2642271932428
     m_Key: ui.levelup.new_card
     m_Metadata:
@@ -153,6 +157,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2642271932446
     m_Key: ui.end.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550144
+    m_Key: ui.end.kills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550145
+    m_Key: ui.end.currency
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550146
+    m_Key: ui.end.currency_total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550147
+    m_Key: ui.end.deck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550148
+    m_Key: ui.end.killer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550149
+    m_Key: ui.end.hit.contact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10944034892550150
+    m_Key: ui.end.hit.projectile
     m_Metadata:
       m_Items: []
   - m_Id: 2642271932447
@@ -401,6 +433,142 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2642271932474
     m_Key: ui.telemetry.open_folder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898510323712
+    m_Key: ui.unlocks.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072448
+    m_Key: ui.unlocks.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072449
+    m_Key: ui.unlocks.maxed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072450
+    m_Key: ui.unlocks.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072451
+    m_Key: ui.unlocks.cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072452
+    m_Key: ui.unlocks.reset_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072453
+    m_Key: meta.root.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072454
+    m_Key: meta.root.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072455
+    m_Key: meta.vig1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072456
+    m_Key: meta.vig1.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072457
+    m_Key: meta.vig2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072458
+    m_Key: meta.vig2.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072459
+    m_Key: meta.vig3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072460
+    m_Key: meta.vig3.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072461
+    m_Key: meta.vig_star.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072462
+    m_Key: meta.vig_star.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072463
+    m_Key: meta.pow1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072464
+    m_Key: meta.pow1.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072465
+    m_Key: meta.pow2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072466
+    m_Key: meta.pow2.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072467
+    m_Key: meta.pow3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072468
+    m_Key: meta.pow3.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072469
+    m_Key: meta.pow_star.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072470
+    m_Key: meta.pow_star.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072471
+    m_Key: meta.for1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898548072472
+    m_Key: meta.for1.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266752
+    m_Key: meta.for2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266753
+    m_Key: meta.for2.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266754
+    m_Key: meta.for3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266755
+    m_Key: meta.for3.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266756
+    m_Key: meta.for_star1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266757
+    m_Key: meta.for_star1.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266758
+    m_Key: meta.for_star2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10969898552266759
+    m_Key: meta.for_star2.desc
     m_Metadata:
       m_Items: []
   m_Metadata:

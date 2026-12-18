@@ -1,5 +1,8 @@
 using System.Collections;
+using Cardstorm.Localization;
+using Cardstorm.Player;
 using Cardstorm.Progression;
+using TMPro;
 using UnityEngine;
 
 namespace Cardstorm.UI
@@ -7,16 +10,11 @@ namespace Cardstorm.UI
     // Pantalla de derrota: se abre poco después de morir el jugador.
     public class DefeatScreen : RunEndScreen
     {
-        [SerializeField] RunManager run;
-
         [Tooltip("Segundos entre la muerte y la pantalla, en tiempo real.")]
         [SerializeField, Min(0f)] float showDelay = 0.8f;
 
-        protected override void Awake()
-        {
-            base.Awake();
-            if (run == null) run = FindFirstObjectByType<RunManager>();
-        }
+        [Tooltip("Opcional. Enemigo que dio el último golpe; oculto si no hay.")]
+        [SerializeField] TMP_Text killerText;
 
         void OnEnable()
         {
@@ -34,10 +32,22 @@ namespace Cardstorm.UI
         {
             // El reloj se para ya, para que el tiempo mostrado sea el de la muerte.
             if (clock != null) clock.Paused = true;
-            double time = clock != null ? clock.Elapsed : Time.timeSinceLevelLoad;
-            int level = run != null && run.State != null ? run.State.Level : 1;
+            var summary = SummaryFor(false);
             if (showDelay > 0f) yield return new WaitForSecondsRealtime(showDelay);
-            Show(time, level);
+            Show(summary);
+            ShowKiller(summary);
+        }
+
+        void ShowKiller(RunSummary summary)
+        {
+            if (killerText == null) return;
+            bool known = summary.KillerId != null;
+            killerText.gameObject.SetActive(known);
+            if (!known) return;
+
+            string enemy = L10n.GetContent(L10nKeys.EnemyName(summary.KillerId), summary.KillerId);
+            string kind = L10n.Get(summary.KillerKind == HitKind.Projectile ? L10nKeys.EndHitProjectile : L10nKeys.EndHitContact);
+            killerText.text = L10n.Format(L10nKeys.EndKiller, enemy, kind);
         }
     }
 }
