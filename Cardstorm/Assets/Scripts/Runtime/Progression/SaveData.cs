@@ -15,7 +15,7 @@ namespace Cardstorm.Progression
     public class SaveData
     {
         // Piedras con las que empieza un guardado nuevo o reseteado. 0 en la build final.
-        public const int StartingCurrency = 500;
+        public const int StartingCurrency = 0;
 
         public int version = 1;
         public int currency = StartingCurrency;
