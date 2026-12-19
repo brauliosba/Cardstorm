@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Cardstorm.Runtime::Cardstorm.Cards.CardDefinition
   id: onda
   displayName: Onda
-  description: "Onda a tu alrededor: 14 de da\xF1o a todos los enemigos a 3,5 u."
+  description: "Onda a tu alrededor: 14 de da\xF1o a todos los enemigos a 5 u."
   icon: {fileID: 21300000, guid: e69904cc386b80ad488b73fb35ce9b77, type: 3}
   type: 0
   rarity: 2

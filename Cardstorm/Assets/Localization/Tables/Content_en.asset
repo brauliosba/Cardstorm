@@ -91,7 +91,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332304
-    m_Localized: 'A wave around you: 14 damage to all enemies within 3.5 u.'
+    m_Localized: 'A wave around you: 14 damage to all enemies within 5 u.'
     m_Metadata:
       m_Items: []
   - m_Id: 2783800332305

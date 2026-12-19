@@ -7,18 +7,20 @@ Este repositorio contiene el prototipo desarrollado como **Trabajo Final de Más
 - **Autor:** Braulio Baldeón
 - **Motor:** Unity 6 (6000.3.11f1), Universal Render Pipeline con *2D Renderer*
 - **Plataforma objetivo:** Windows (PC), teclado y ratón o mando
-- **Estado:** vertical slice (Sprint 3)
+- **Estado:** versión final del prototipo (Sprint 4)
 
 ---
 
 ## Concepto
 
-- **Mano de cuatro cartas** asignadas a cuatro botones en rombo (I, J, K, L o 1–4 en teclado; Y, X, B, A en mando).
-- **Energía** que se regenera con el tiempo; cada carta tiene un coste. Al jugar una carta se roba otra del mazo y, cuando el mazo se agota, se baraja el descarte.
+- **Mano de cuatro cartas en cruz:** cada carta está en la misma posición que su botón (I, J, K, L o 1–4 en teclado; Y, X, B, A en mando).
+- **Dos mazos:** las tres ranuras de arriba y los lados roban del mazo principal. La de abajo (K / A) es la **ranura de utilidad**, con su propio mazo de cartas de defensa y movilidad.
+- **Energía** que se regenera con el tiempo, en un anillo en el centro de la mano; cada carta tiene un coste. Al jugar una carta se roba otra de su mazo y, cuando el mazo se agota, se baraja el descarte.
 - **Tipos de carta:** ataque (proyectil, área, cuerpo a cuerpo), defensa y movilidad, invocaciones y cartas de poder con efecto pasivo.
 - **Progresión en la partida:** los enemigos sueltan experiencia y oro; al subir de nivel se elige entre **Nueva carta** (tienda) y **Mejorar carta** (gemas) y, cada 5 niveles, después se pueden eliminar cartas del mazo.
-- **Partida completa de unos 15 minutos**, con una oleada densa hacia el minuto 3, un minijefe en el minuto 5 y un jefe final en el minuto 15.
-- **Mazo inicial:** 4 × Disparo, 2 × Tajo, 1 × Esquivar.
+- **Partida completa de unos 15 minutos**, con una oleada densa hacia el minuto 3, un minijefe en el minuto 5 y un jefe final con tres fases en el minuto 15.
+- **Progresión entre partidas:** cada partida da piedras rúnicas, que se gastan en un árbol de mejoras permanentes.
+- **Mazo inicial:** 4 × Disparo, 2 × Tajo, 1 × Granada y 1 × Esquivar.
 
 ### Alcance previsto (MVP)
 
@@ -26,7 +28,7 @@ Este repositorio contiene el prototipo desarrollado como **Trabajo Final de Más
 
 ### Contenido actual
 
-**Cartas de acción (12)**
+**Cartas de acción (14)**
 
 | Carta | Tipo | Rareza | Coste | Efecto |
 |---|---|---|---|---|
@@ -41,9 +43,11 @@ Este repositorio contiene el prototipo desarrollado como **Trabajo Final de Más
 | Onda | Ataque | Poco común | 3 | Daño a los enemigos alrededor del jugador. |
 | Cadena eléctrica | Ataque | Poco común | 3 | Rayo que salta entre hasta 4 enemigos. |
 | Escarcha | Ataque | Poco común | 3 | Daño en área y ralentiza un 50 % durante 3 s. |
+| Nube tóxica | Ataque | Poco común | 2 | Nube que daña cada segundo a los enemigos que están dentro, durante 5 s. |
 | Meteoro | Ataque | Rara | 5 | Tras 1 s de aviso, gran daño en área. |
+| Tormenta de cartas | Ataque | Rara | 3 | Ocho proyectiles en todas direcciones. |
 
-**Cartas de poder (9):** Atracción, Reserva, Vitalidad, Zancada, Regeneración, Erudición, Furia, Recarga rápida y Codicia.
+**Cartas de poder (10):** Atracción, Reserva, Vitalidad, Zancada, Regeneración, Erudición, Furia, Recarga rápida, Codicia y Eco (cada 5 cartas jugadas, la siguiente se lanza dos veces).
 
 **Enemigos de horda (4)**
 
@@ -58,7 +62,17 @@ Jefes: Heraldo (minijefe, minuto 5) y Ojo de la tormenta (jefe final, minuto 15)
 
 El Heraldo persigue al jugador y cada 8 s alterna dos patrones, ambos con aviso: una embestida en línea recta y un anillo de proyectiles que gira entre un anillo y el siguiente. Si no se le derrota en 5 minutos, huye y se desvanece sin dar nada. Al derrotarlo, la partida se pausa para elegir una carta rara.
 
-**Gemas (6)**
+El Ojo de la tormenta cambia de fase al 66 % y al 33 % de vida. En cada cambio se queda quieto e invulnerable 1,5 s y llegan enemigos de apoyo. Cada cambio suma también una capa a la música.
+
+| Fase | Vida | Un ataque cada | Ataques |
+|---|---|---|---|
+| 1 | 100–66 % | 8 s | Rayos, anillo de proyectiles y embestida |
+| 2 | 66–33 % | 6 s | Los anteriores e invocación de enemigos |
+| 3 | 33–0 % | 5 s | Zonas de tormenta, rayos, anillo y embestida |
+
+Al derrotarlo se gana la partida.
+
+**Gemas (8)**
 
 Mejorar carta ofrece tres gemas al azar (se pueden refrescar pagando oro) y, al elegir una, todo el mazo que la admite. La gema se engarza en una copia concreta y sustituye a la que tuviera; las cartas de poder no admiten gemas.
 
@@ -68,8 +82,20 @@ Mejorar carta ofrece tres gemas al azar (se pueden refrescar pagando oro) y, al 
 | Ligereza | −20 % de coste. | Con coste |
 | Amplitud | +30 % de área o alcance. | Con área, arco o alcance |
 | Perforación | Atraviesa un enemigo más, que recibe el 50 % del daño. | De proyectil |
-| Resonancia | 50 % de probabilidad de lanzarse dos veces. | Con daño |
+| Resonancia | 25 % de probabilidad de lanzarse dos veces. | Con daño |
 | Prioridad: más vida | Apunta al enemigo con más vida. | Con objetivo |
+| Vampírica | Cura 2 de vida por cada enemigo dañado. | Con daño |
+| Celeridad | Al jugarla, la siguiente carta de su ranura está lista al instante. | Con coste |
+
+**Desbloqueos (14 mejoras permanentes)**
+
+Al ganar o morir se obtienen piedras rúnicas: 1 por cada 10 s de partida (hasta 20 minutos) y 50 por cada jefe derrotado. Se gastan en **Desbloqueos**, en el menú principal. El árbol empieza en Despertar (+5 de vida máxima) y se abre en tres ramas; cada mejora necesita la anterior. Las de la última columna tienen 3 niveles, cada vez más caros.
+
+| Rama | Mejoras | Final de la rama |
+|---|---|---|
+| Vigor | +10 de vida máxima, +0,1 de vida por segundo, +5 % de velocidad | Segunda oportunidad: revivir con la mitad de la vida, una vez más por partida y nivel |
+| Poder | +4 % de daño, +1 de energía máxima, +4 % de regeneración de energía | Gemólogo: un refresco de gemas gratis más por nivel en cada subida |
+| Fortuna | +15 % de radio de recogida, +5 % de oro, +5 % de experiencia | Mercader: un refresco de tienda gratis más por nivel · Purga: una eliminación de carta gratis más por nivel |
 
 ---
 
@@ -127,7 +153,7 @@ Las versiones compiladas de cada entrega (PEC) se publican en la sección **[Rel
 | Carta de arriba | I o 1 | Y |
 | Carta de la izquierda | J o 2 | X |
 | Carta de la derecha | L o 3 | B |
-| Carta de abajo | K o 4 | A |
+| Carta de abajo (utilidad: defensa o movilidad) | K o 4 | A |
 | Ver descripción de las cartas | Mantener Mayús | Mantener gatillo izquierdo |
 | Ver estadísticas | Tab | LB |
 | Pausa | Esc | Start |
@@ -136,9 +162,15 @@ Los controles se pueden reasignar en **Opciones › Controles**, en teclado y en
 
 ### Menú y opciones
 
-El juego empieza en el menú principal: **Jugar**, **Desbloqueos** (desactivado por ahora), **Opciones** y **Salir**, con el código de jugador y la versión en la esquina. La pausa tiene **Continuar**, **Reiniciar**, **Opciones** y **Menú principal**.
+El juego empieza en el menú principal: **Jugar**, **Desbloqueos**, **Opciones** y **Salir**, con el código de jugador y la versión en la esquina. La pausa tiene **Continuar**, **Reiniciar**, **Opciones** y **Menú principal**.
+
+La pantalla final muestra el tiempo, el nivel, los enemigos derrotados, las piedras rúnicas obtenidas y el mazo final; en la derrota, también qué te derrotó.
 
 Las opciones son las mismas en el menú y en la pausa: volumen de música y de efectos, sacudida de cámara (normal, reducida o desactivada), **Reducir destellos**, idioma y controles. Se guardan entre partidas.
+
+### Guardado
+
+Las piedras rúnicas y los desbloqueos se guardan en `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Cardstorm\save.json`. Para empezar de cero, pulsa **Ctrl+Mayús+Supr** en el menú principal: borra el progreso **sin pedir confirmación**, pero no los ajustes ni el código de jugador.
 
 ### Teclas de depuración
 
@@ -170,7 +202,7 @@ Solo en el editor y en *development build*.
 
 El juego está en **español** e **inglés**. Se cambia en **Opciones** (desde el menú o la pausa) y la elección se recuerda entre partidas. La primera vez se usa el idioma del sistema y, si no es ninguno de los dos, español.
 
-Los textos están en una hoja de Google Sheets con dos pestañas, `UI` (interfaz) y `Content` (cartas, gemas y enemigos), que es la fuente de verdad. Para traer los cambios al proyecto:
+Los textos están en una hoja de Google Sheets con dos pestañas, `UI` (interfaz y desbloqueos) y `Content` (cartas, gemas y enemigos), que es la fuente de verdad. Para traer los cambios al proyecto:
 
 1. Selecciona `Assets/Localization/Tables/UI.asset` y, en la extensión **Google Sheets**, pulsa **Pull**.
 2. Haz lo mismo con `Content.asset`.
@@ -188,6 +220,8 @@ Cada partida se graba en local, sin conexión ni datos personales, en:
 ```
 
 Son cuatro CSV por partida (`resumen`, `eventos`, `muestras` cada 15 s y `cartas`), con el nombre `<código>_<fecha>_<hora>_<fichero>.csv`. El código de jugador son 4 caracteres al azar que se guardan entre partidas; se ve en el menú principal, en el de pausa y en la pantalla final, que también tiene un botón para abrir la carpeta. La grabación está activa también en la build normal; se apaga desmarcando `TelemetryRecorder` en el objeto `Telemetry` de la escena.
+
+Aparte, `meta.csv`, en la misma carpeta, acumula las compras del árbol, las veces que se revive y los borrados del progreso. El script de análisis no lo usa.
 
 Para juntar todas las partidas y comprobar los criterios de equilibrado:
 
